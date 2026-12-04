@@ -1,0 +1,6 @@
+{
+  "name": "KANT Møbelfabrik — Catalogue Nº 07",
+  "description": "KANT Møbelfabrik is a Copenhagen furniture workshop established in 1987. Explore solid oak, wool, linen, and travertine pieces, material provenance, case studies, and direct order inquiries.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
