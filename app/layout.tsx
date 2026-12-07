@@ -3,6 +3,7 @@ import { Archivo, IBM_Plex_Mono } from 'next/font/google';
 import './globals.css';
 import { StoreProvider } from '@/lib/store';
 import { CartDrawer } from '@/components/CartDrawer';
+import { WishlistDrawer } from '@/components/WishlistDrawer';
 import { Toasts } from '@/components/Toasts';
 import { CursorPeek } from '@/components/CursorPeek';
 import { ClientEffects } from '@/components/ClientEffects';
@@ -65,6 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
           <Footer />
           <CartDrawer />
+          <WishlistDrawer />
           <Toasts />
           <CursorPeek />
           <ClientEffects />

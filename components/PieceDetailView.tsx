@@ -2,16 +2,26 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ProductSpec, PRODUCT_CATALOGUE } from '@/lib/data';
+import { ProductSpec, PRODUCT_CATALOGUE, resolveProductFinish } from '@/lib/data';
 import { useStore } from '@/lib/store';
 import { Button } from '@/components/Button';
 import { Lightbox } from '@/components/Lightbox';
+import { WishlistButton } from '@/components/WishlistButton';
 
-export function PieceDetailView({ piece }: { piece: ProductSpec }) {
+export function PieceDetailView({
+  piece,
+  initialFinishId,
+}: {
+  piece: ProductSpec;
+  initialFinishId?: string;
+}) {
   const { addCart } = useStore();
   const [dimsOn, setDimsOn] = useState(true);
-  const [selectedFinish, setSelectedFinish] = useState(piece.finishes[0]);
+  const [selectedFinishId, setSelectedFinishId] = useState(
+    () => resolveProductFinish(piece.id, initialFinishId).id
+  );
 
+  const activeVariant = resolveProductFinish(piece.id, selectedFinishId);
   const fmt = (n: number) => '€ ' + n.toLocaleString('en-US');
   const related = piece.relatedIds.map(id => PRODUCT_CATALOGUE[id]).filter(Boolean);
 
@@ -22,26 +32,45 @@ export function PieceDetailView({ piece }: { piece: ProductSpec }) {
           <div className="detail-grid">
             <div className="detail-left">
               <span className="item-no">
-                Item {piece.no} · SKU {piece.sku} · {piece.category}
+                Item {piece.no} · SKU {activeVariant.sku} · {piece.category}
               </span>
               <h1>{piece.name}</h1>
               <p>{piece.description}</p>
 
               <div className="mb-6">
-                <span className="mono block mb-2.5">Finish specification</span>
+                <div className="flex items-baseline justify-between gap-4 mb-2.5">
+                  <span className="mono">Finish specification</span>
+                  <span className="mono" style={{ color: 'var(--ink)' }}>
+                    {activeVariant.sku}
+                  </span>
+                </div>
                 <div className="finish-list" role="radiogroup" aria-label="Select finish">
-                  {piece.finishes.map(finish => (
-                    <button
-                      key={finish}
-                      type="button"
-                      role="radio"
-                      aria-checked={selectedFinish === finish}
-                      className={`finish-btn ${selectedFinish === finish ? 'active' : ''}`}
-                      onClick={() => setSelectedFinish(finish)}
-                    >
-                      {finish}
-                    </button>
-                  ))}
+                  {piece.variants.map(variant => {
+                    const isActive = variant.id === activeVariant.id;
+                    return (
+                      <button
+                        key={variant.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={isActive}
+                        className={`finish-btn ${isActive ? 'active' : ''}`}
+                        onClick={() => setSelectedFinishId(variant.id)}
+                      >
+                        <span
+                          className="swatch-chip"
+                          aria-hidden="true"
+                          style={
+                            variant.secondaryHex
+                              ? {
+                                  background: `linear-gradient(135deg, ${variant.swatchHex} 50%, ${variant.secondaryHex} 50%)`,
+                                }
+                              : { background: variant.swatchHex }
+                          }
+                        />
+                        <span>{variant.label}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -49,12 +78,12 @@ export function PieceDetailView({ piece }: { piece: ProductSpec }) {
                 <div>
                   <dt>Structure</dt>
                   <span className="dots"></span>
-                  <dd>{piece.frameSpec}</dd>
+                  <dd>{activeVariant.frameSpec}</dd>
                 </div>
                 <div>
                   <dt>Surface</dt>
                   <span className="dots"></span>
-                  <dd>{piece.surfaceSpec}</dd>
+                  <dd>{activeVariant.surfaceSpec}</dd>
                 </div>
                 <div>
                   <dt>H · W · D</dt>
@@ -74,7 +103,7 @@ export function PieceDetailView({ piece }: { piece: ProductSpec }) {
                 <div>
                   <dt>Lead time</dt>
                   <span className="dots"></span>
-                  <dd>{piece.lead}</dd>
+                  <dd>{activeVariant.lead}</dd>
                 </div>
                 <div>
                   <dt>Warranty</dt>
@@ -84,10 +113,16 @@ export function PieceDetailView({ piece }: { piece: ProductSpec }) {
               </dl>
 
               <div className="detail-buy">
-                <strong className="price tabular-nums">{fmt(piece.price)}</strong>
-                <Button variant="primary" onClick={() => addCart(piece.id)}>
+                <strong className="price tabular-nums">{fmt(activeVariant.price)}</strong>
+                <Button variant="primary" onClick={() => addCart(piece.id, activeVariant.id)}>
                   Add to order
                 </Button>
+                <WishlistButton
+                  id={piece.id}
+                  finish={activeVariant.id}
+                  name={piece.name}
+                  variant="button"
+                />
                 <Button
                   variant="secondary"
                   onClick={() => setDimsOn(!dimsOn)}
@@ -97,7 +132,7 @@ export function PieceDetailView({ piece }: { piece: ProductSpec }) {
                 </Button>
               </div>
               <p className="dims-hint mb-4">
-                {piece.designerYear} · Selected finish: {selectedFinish}
+                {piece.designerYear} · Selected finish: {activeVariant.label} ({activeVariant.sku})
               </p>
               <Link
                 href={`/contact?inquiry=Bespoke+Dimensions&piece=${piece.slug}`}
@@ -125,13 +160,19 @@ export function PieceDetailView({ piece }: { piece: ProductSpec }) {
                         <div className="cover-img">
                           <Image
                             src={item.src}
-                            alt={item.alt}
+                            alt={`${item.alt} — ${activeVariant.label}`}
                             width={900}
                             height={900}
                             priority
                             sizes="(max-width: 1060px) 100vw, 50vw"
                             referrerPolicy="no-referrer"
-                            style={{ width: '100%', aspectRatio: item.aspectRatio || '1/1', objectFit: 'cover' }}
+                            style={{
+                              width: '100%',
+                              aspectRatio: item.aspectRatio || '1/1',
+                              objectFit: 'cover',
+                              filter: activeVariant.photoFilter,
+                              transition: 'filter 0.25s ease',
+                            }}
                           />
                           <span className="dim dim-seat">
                             <i className="dim-label">
@@ -152,9 +193,27 @@ export function PieceDetailView({ piece }: { piece: ProductSpec }) {
                       />
                     )}
                   </Lightbox>
-                  <figcaption className="figcap">
-                    <b>{item.fig}</b>
-                    <span>{item.caption}</span>
+                  <figcaption className="figcap justify-between items-baseline flex-wrap">
+                    <span className="flex gap-3 items-baseline">
+                      <b>{item.fig}</b>
+                      <span>{idx === 0 ? activeVariant.caption : item.caption}</span>
+                    </span>
+                    {idx === 0 && (
+                      <span className="inline-flex items-center gap-2 shrink-0">
+                        <span
+                          className="swatch-chip"
+                          aria-hidden="true"
+                          style={
+                            activeVariant.secondaryHex
+                              ? {
+                                  background: `linear-gradient(135deg, ${activeVariant.swatchHex} 50%, ${activeVariant.secondaryHex} 50%)`,
+                                }
+                              : { background: activeVariant.swatchHex }
+                          }
+                        />
+                        <span>{activeVariant.label}</span>
+                      </span>
+                    )}
                   </figcaption>
                 </figure>
               ))}
@@ -179,9 +238,9 @@ export function PieceDetailView({ piece }: { piece: ProductSpec }) {
           </div>
           <div className="note">
             <h3>
-              <span className="sq" aria-hidden="true"></span>Care &amp; Longevity
+              <span className="sq" aria-hidden="true"></span>Care for {activeVariant.label}
             </h3>
-            <p>{piece.careNote}</p>
+            <p>{activeVariant.careNote}</p>
           </div>
         </div>
       </section>
@@ -220,12 +279,22 @@ export function PieceDetailView({ piece }: { piece: ProductSpec }) {
                 </h3>
                 <div className="cat-card-foot">
                   <strong className="price tabular-nums">{fmt(rel.price)}</strong>
-                  <Link
-                    href={`/pieces/${rel.slug}`}
-                    className="mono underline underline-offset-4 hover:text-[var(--acc)]"
-                  >
-                    Inspect →
-                  </Link>
+                  <div className="cat-card-actions">
+                    <Link
+                      href={`/pieces/${rel.slug}`}
+                      className="mono underline underline-offset-4 hover:text-[var(--acc)]"
+                    >
+                      Inspect
+                    </Link>
+                    <WishlistButton id={rel.id} name={rel.name} variant="icon" />
+                    <Button
+                      variant="icon"
+                      onClick={() => addCart(rel.id)}
+                      aria-label={`Add ${rel.name} to order slip`}
+                    >
+                      +
+                    </Button>
+                  </div>
                 </div>
               </article>
             ))}

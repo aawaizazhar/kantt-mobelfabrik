@@ -2,9 +2,15 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { PRODUCT_LIST, ProductCategory } from '@/lib/data';
+import {
+  PRODUCT_LIST,
+  ProductCategory,
+  ProductId,
+  resolveProductFinish,
+} from '@/lib/data';
 import { useStore } from '@/lib/store';
 import { Button } from '@/components/Button';
+import { WishlistButton } from '@/components/WishlistButton';
 
 const CATEGORIES: ('All' | ProductCategory)[] = [
   'All',
@@ -15,6 +21,7 @@ const CATEGORIES: ('All' | ProductCategory)[] = [
 
 export function CatalogueGrid() {
   const [activeCategory, setActiveCategory] = useState<'All' | ProductCategory>('All');
+  const [selectedFinishes, setSelectedFinishes] = useState<Partial<Record<ProductId, string>>>({});
   const { addCart } = useStore();
 
   const filtered =
@@ -47,50 +54,105 @@ export function CatalogueGrid() {
       </div>
 
       <div className="cat-grid">
-        {filtered.map(piece => (
-          <article className="cat-card" key={piece.id} data-peek={piece.id}>
-            <Link href={`/pieces/${piece.slug}`} className="cat-card-media">
-              <Image
-                src={piece.image}
-                alt={piece.imageAlt}
-                width={800}
-                height={800}
-                sizes="(max-width: 640px) 100vw, (max-width: 1060px) 50vw, 33vw"
-                referrerPolicy="no-referrer"
-              />
-            </Link>
-            <div className="cat-card-meta">
-              <span>
-                {piece.no} · {piece.category}
-              </span>
-              <span>{piece.lead}</span>
-            </div>
-            <h2 className="cat-card-title">
-              <Link href={`/pieces/${piece.slug}`} className="hover:text-[var(--acc)] transition-colors">
-                {piece.name}
+        {filtered.map(piece => {
+          const activeVariant = resolveProductFinish(piece.id, selectedFinishes[piece.id]);
+          const pieceHref = `/pieces/${piece.slug}?finish=${encodeURIComponent(activeVariant.id)}`;
+
+          return (
+            <article className="cat-card" key={piece.id} data-peek={piece.id}>
+              <Link href={pieceHref} className="cat-card-media">
+                <Image
+                  src={piece.image}
+                  alt={`${piece.imageAlt} — ${activeVariant.label}`}
+                  width={800}
+                  height={800}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1060px) 50vw, 33vw"
+                  referrerPolicy="no-referrer"
+                  style={{
+                    filter: activeVariant.photoFilter,
+                    transition: 'filter 0.25s ease, transform 0.6s var(--ease)',
+                  }}
+                />
               </Link>
-            </h2>
-            <p className="cat-card-summary">{piece.summary}</p>
-            <div className="cat-card-foot">
-              <strong className="price tabular-nums">{fmt(piece.price)}</strong>
-              <div className="cat-card-actions">
-                <Link
-                  href={`/pieces/${piece.slug}`}
-                  className="mono hover:text-[var(--acc)] transition-colors underline underline-offset-4"
-                >
-                  Inspect
-                </Link>
-                <Button
-                  variant="icon"
-                  onClick={() => addCart(piece.id)}
-                  aria-label={`Add ${piece.name} to order slip`}
-                >
-                  +
-                </Button>
+              <div className="cat-card-meta">
+                <span>
+                  {piece.no} · {activeVariant.materialShort}
+                </span>
+                <span>{activeVariant.lead}</span>
               </div>
-            </div>
-          </article>
-        ))}
+              <h2 className="cat-card-title">
+                <Link href={pieceHref} className="hover:text-[var(--acc)] transition-colors">
+                  {piece.name}
+                </Link>
+              </h2>
+              <p className="cat-card-summary">{piece.summary}</p>
+
+              <div className="cat-card-finishes">
+                <div
+                  className="cat-swatch-row"
+                  role="radiogroup"
+                  aria-label={`${piece.name} finish specification`}
+                >
+                  {piece.variants.map(variant => {
+                    const isActive = variant.id === activeVariant.id;
+                    return (
+                      <button
+                        key={variant.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={isActive}
+                        aria-label={`${piece.name} — ${variant.label}`}
+                        title={variant.label}
+                        className={`cat-swatch-btn ${isActive ? 'active' : ''}`}
+                        onClick={() =>
+                          setSelectedFinishes(prev => ({ ...prev, [piece.id]: variant.id }))
+                        }
+                      >
+                        <span
+                          className="cat-swatch-fill"
+                          style={
+                            variant.secondaryHex
+                              ? {
+                                  background: `linear-gradient(135deg, ${variant.swatchHex} 50%, ${variant.secondaryHex} 50%)`,
+                                }
+                              : { background: variant.swatchHex }
+                          }
+                        />
+                      </button>
+                    );
+                  })}
+                  <span className="cat-swatch-sku tabular-nums">{activeVariant.sku}</span>
+                </div>
+                <p className="cat-swatch-label truncate">{activeVariant.label}</p>
+              </div>
+
+              <div className="cat-card-foot">
+                <strong className="price tabular-nums">{fmt(activeVariant.price)}</strong>
+                <div className="cat-card-actions">
+                  <Link
+                    href={pieceHref}
+                    className="mono hover:text-[var(--acc)] transition-colors underline underline-offset-4"
+                  >
+                    Inspect
+                  </Link>
+                  <WishlistButton
+                    id={piece.id}
+                    finish={activeVariant.id}
+                    name={piece.name}
+                    variant="icon"
+                  />
+                  <Button
+                    variant="icon"
+                    onClick={() => addCart(piece.id, activeVariant.id)}
+                    aria-label={`Add ${piece.name} (${activeVariant.label}) to order slip`}
+                  >
+                    +
+                  </Button>
+                </div>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </section>
   );

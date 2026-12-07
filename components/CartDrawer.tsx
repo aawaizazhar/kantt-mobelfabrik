@@ -3,7 +3,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { X } from 'lucide-react';
 import { useStore } from '@/lib/store';
-import { ProductId, PRODUCT_CATALOGUE } from '@/lib/data';
+import { PRODUCT_CATALOGUE, parseVariantKey } from '@/lib/data';
 
 export function CartDrawer() {
   const {
@@ -36,7 +36,13 @@ export function CartDrawer() {
       return;
     }
 
-    const items = Object.entries(cart).map(([id, quantity]) => ({ id, quantity }));
+    const items = Object.entries(cart)
+      .map(([key, quantity]) => {
+        const parsed = parseVariantKey(key);
+        return parsed ? { id: parsed.id, finish: parsed.variant.id, quantity } : null;
+      })
+      .filter((item): item is NonNullable<typeof item> => item !== null);
+
     setSubmitting(true);
 
     try {
@@ -74,7 +80,12 @@ export function CartDrawer() {
     }
   };
 
-  const ids = Object.keys(cart);
+  const entries = Object.entries(cart)
+    .map(([key, qty]) => {
+      const parsed = parseVariantKey(key);
+      return parsed ? { key, qty, product: PRODUCT_CATALOGUE[parsed.id], variant: parsed.variant } : null;
+    })
+    .filter((entry): entry is NonNullable<typeof entry> => entry !== null);
 
   return (
     <>
@@ -95,6 +106,7 @@ export function CartDrawer() {
           <h3>Order slip</h3>
           <span className="mono">Nº 07-0417</span>
           <button
+            type="button"
             className="d-close"
             onClick={() => setDrawerOpen(false)}
             aria-label="Close order slip"
@@ -104,7 +116,7 @@ export function CartDrawer() {
         </div>
 
         <div className="d-body" id="dBody">
-          {lastReceipt && !ids.length ? (
+          {lastReceipt && !entries.length ? (
             <div className="d-receipt" role="status">
               <span className="mono d-rec-kicker">Order slip confirmed</span>
               <h4>Reference {lastReceipt.reference}</h4>
@@ -133,7 +145,7 @@ export function CartDrawer() {
                 </button>
               </div>
             </div>
-          ) : !ids.length ? (
+          ) : !entries.length ? (
             <div className="d-empty">
               <span className="sq" aria-hidden="true"></span>
               <p>
@@ -150,52 +162,64 @@ export function CartDrawer() {
               </Link>
             </div>
           ) : (
-            ids.map(id => {
-              const p = PRODUCT_CATALOGUE[id as ProductId];
-              if (!p) return null;
-              return (
-                <div className="o-item" key={id}>
-                  <div className="o-top">
-                    <Link
-                      href={`/pieces/${p.slug}`}
-                      className="hover:underline"
-                      onClick={() => setDrawerOpen(false)}
-                    >
-                      {p.no}: {p.name}
-                    </Link>
-                    <span className="dots"></span>
-                    <span className="o-line tabular-nums">{fmt(p.price * cart[id])}</span>
-                  </div>
-                  <div className="o-bot">
-                    <span className="o-qty">
-                      <button
-                        type="button"
-                        onClick={() => decCart(id)}
-                        aria-label={`Decrease quantity of ${p.name}`}
-                      >
-                        −
-                      </button>
-                      <span className="tabular-nums">{cart[id]}</span>
-                      <button
-                        type="button"
-                        onClick={() => incCart(id)}
-                        aria-label={`Increase quantity of ${p.name}`}
-                      >
-                        +
-                      </button>
-                    </span>
-                    <span className="o-unit tabular-nums">{fmt(p.price)} / ea</span>
+            entries.map(({ key, qty, product: p, variant }) => (
+              <div className="o-item" key={key}>
+                <div className="o-top">
+                  <Link
+                    href={`/pieces/${p.slug}?finish=${encodeURIComponent(variant.id)}`}
+                    className="hover:underline"
+                    onClick={() => setDrawerOpen(false)}
+                  >
+                    {p.no}: {p.name}
+                  </Link>
+                  <span className="dots"></span>
+                  <span className="o-line tabular-nums">{fmt(variant.price * qty)}</span>
+                </div>
+                <div className="o-finish">
+                  <span
+                    className="swatch-chip"
+                    aria-hidden="true"
+                    style={
+                      variant.secondaryHex
+                        ? {
+                            background: `linear-gradient(135deg, ${variant.swatchHex} 50%, ${variant.secondaryHex} 50%)`,
+                          }
+                        : { background: variant.swatchHex }
+                    }
+                  />
+                  <span>
+                    {variant.label} · {variant.sku}
+                  </span>
+                </div>
+                <div className="o-bot">
+                  <span className="o-qty">
                     <button
                       type="button"
-                      className="o-rm"
-                      onClick={() => removeCart(id)}
+                      onClick={() => decCart(key)}
+                      aria-label={`Decrease quantity of ${p.name} (${variant.label})`}
                     >
-                      remove
+                      −
                     </button>
-                  </div>
+                    <span className="tabular-nums">{qty}</span>
+                    <button
+                      type="button"
+                      onClick={() => incCart(key)}
+                      aria-label={`Increase quantity of ${p.name} (${variant.label})`}
+                    >
+                      +
+                    </button>
+                  </span>
+                  <span className="o-unit tabular-nums">{fmt(variant.price)} / ea</span>
+                  <button
+                    type="button"
+                    className="o-rm"
+                    onClick={() => removeCart(key)}
+                  >
+                    remove
+                  </button>
                 </div>
-              );
-            })
+              </div>
+            ))
           )}
         </div>
 
@@ -213,7 +237,7 @@ export function CartDrawer() {
             <span className="tabular-nums">{fmt(cartTotal)}</span>
           </div>
 
-          {ids.length > 0 && (
+          {entries.length > 0 && (
             <div className="d-email-wrap">
               <label htmlFor="drawerEmail" className="mono">
                 Optional email for slip copy

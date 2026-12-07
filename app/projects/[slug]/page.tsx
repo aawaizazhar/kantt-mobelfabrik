@@ -31,6 +31,18 @@ export async function generateMetadata({
     description: `${project.summary} Location: ${project.location}.`,
     path: `/projects/${project.slug}`,
     type: 'article',
+    image: {
+      url: project.image,
+      width: 1200,
+      height: 900,
+      alt: project.imageAlt,
+    },
+    keywords: [
+      project.title,
+      project.category,
+      project.location,
+      'KANT Møbelfabrik case study',
+    ],
   });
 }
 

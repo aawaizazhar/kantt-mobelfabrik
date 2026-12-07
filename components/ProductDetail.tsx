@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useStore } from '@/lib/store';
 import { Button } from '@/components/Button';
 import { Lightbox } from '@/components/Lightbox';
+import { WishlistButton } from '@/components/WishlistButton';
 
 export function ProductDetail() {
   const { addCart } = useStore();
@@ -62,6 +63,7 @@ export function ProductDetail() {
               <Button variant="primary" onClick={() => addCart('nord')}>
                 Add to order
               </Button>
+              <WishlistButton id="nord" name="Nord lounge chair" variant="button" />
               <Button 
                 variant="secondary"
                 onClick={() => setDimsOn(!dimsOn)} 

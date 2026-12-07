@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useStore } from '@/lib/store';
 import { ProductId, PRODUCT_LIST } from '@/lib/data';
 import { Button } from '@/components/Button';
+import { WishlistButton } from '@/components/WishlistButton';
 
 export function IndexTable() {
   const { addCart } = useStore();
@@ -47,13 +48,16 @@ export function IndexTable() {
               <span className="r-mat">{p.material}</span>
               <span className="r-lead">{p.lead}</span>
               <span className="r-price tabular-nums">{fmt(p.price)}</span>
-              <Button
-                variant="icon"
-                onClick={e => handleAdd(e, p.id)}
-                aria-label={`Add ${p.name} to order`}
-              >
-                +
-              </Button>
+              <div className="r-acts">
+                <WishlistButton id={p.id} name={p.name} variant="icon" />
+                <Button
+                  variant="icon"
+                  onClick={e => handleAdd(e, p.id)}
+                  aria-label={`Add ${p.name} to order`}
+                >
+                  +
+                </Button>
+              </div>
             </div>
 
             <div className="flex flex-col sm:hidden w-full gap-3">
@@ -71,13 +75,16 @@ export function IndexTable() {
                   <span className="r-mat">{p.material}</span>
                   <span className="r-lead">Lead time: {p.lead}</span>
                 </div>
-                <Button
-                  variant="primary"
-                  onClick={e => handleAdd(e, p.id)}
-                  aria-label={`Add ${p.name} to order`}
-                >
-                  + Add to Order
-                </Button>
+                <div className="flex items-center gap-2 shrink-0">
+                  <WishlistButton id={p.id} name={p.name} variant="icon" />
+                  <Button
+                    variant="primary"
+                    onClick={e => handleAdd(e, p.id)}
+                    aria-label={`Add ${p.name} to order`}
+                  >
+                    + Add to Order
+                  </Button>
+                </div>
               </div>
             </div>
           </li>

@@ -2,7 +2,12 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { PieceDetailView } from '@/components/PieceDetailView';
-import { PRODUCT_CATALOGUE, PRODUCT_LIST, ProductId } from '@/lib/data';
+import {
+  PRODUCT_CATALOGUE,
+  PRODUCT_LIST,
+  ProductId,
+  resolveProductFinish,
+} from '@/lib/data';
 import { buildBreadcrumbJsonLd, buildMetadata, buildProductJsonLd } from '@/lib/seo';
 
 export function generateStaticParams() {
@@ -33,15 +38,19 @@ export async function generateMetadata({
 
 export default async function PiecePage({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ finish?: string }>;
 }) {
   const { slug } = await params;
+  const sp = await searchParams;
   const piece = PRODUCT_CATALOGUE[slug as ProductId];
   if (!piece) {
     notFound();
   }
 
+  const initialVariant = resolveProductFinish(piece.id, sp?.finish);
   const productJsonLd = buildProductJsonLd(piece);
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     { name: 'Home', path: '/' },
@@ -68,7 +77,7 @@ export default async function PiecePage({
           ]}
         />
       </div>
-      <PieceDetailView piece={piece} />
+      <PieceDetailView piece={piece} initialFinishId={initialVariant.id} />
     </main>
   );
 }

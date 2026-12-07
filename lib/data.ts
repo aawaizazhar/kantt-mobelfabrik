@@ -53,6 +53,22 @@ export interface ProductGalleryItem {
   aspectRatio?: '1/1' | '5/4' | '4/3' | '16/9';
 }
 
+export interface FinishVariant {
+  id: string;
+  label: string;
+  sku: string;
+  swatchHex: string;
+  secondaryHex?: string;
+  frameSpec: string;
+  surfaceSpec: string;
+  materialShort: string;
+  lead: string;
+  price: number;
+  careNote: string;
+  photoFilter: string;
+  caption: string;
+}
+
 export interface ProductSpec {
   id: ProductId;
   slug: ProductId;
@@ -76,6 +92,7 @@ export interface ProductSpec {
   weight: string;
   warranty: string;
   finishes: string[];
+  variants: FinishVariant[];
   joineryNote: string;
   careNote: string;
   designerYear: string;
@@ -117,6 +134,53 @@ export const PRODUCT_CATALOGUE: Record<ProductId, ProductSpec> = {
     weight: '64 kg',
     warranty: '15 years structural, lifetime re-planing',
     finishes: ['Oiled natural oak', 'Soap-treated pale oak', 'Smoked ammonia oak'],
+    variants: [
+      {
+        id: 'oiled-oak',
+        label: 'Oiled natural oak',
+        sku: 'K-001-O',
+        swatchHex: '#b98b56',
+        frameSpec: 'Quarter-sawn Jutland oak, hand-oiled',
+        surfaceSpec: 'Raw linseed & beeswax finish',
+        materialShort: 'Solid oiled oak',
+        lead: '8–10 wk',
+        price: 2480,
+        careNote:
+          'Wipe daily with a wrung cotton cloth. Re-oil once every twelve months with cold-pressed linseed oil.',
+        photoFilter: 'none',
+        caption: 'Tavola 220 cm edition in oiled Jutland oak. Full-length staves matched by grain.',
+      },
+      {
+        id: 'soaped-oak',
+        label: 'Soap-treated pale oak',
+        sku: 'K-001-S',
+        swatchHex: '#dfd0b6',
+        frameSpec: 'Quarter-sawn Jutland oak, white-soaped',
+        surfaceSpec: 'Triple-scrubbed natural soap flakes',
+        materialShort: 'Pale soaped oak',
+        lead: '8–10 wk',
+        price: 2560,
+        careNote:
+          'Clean using mild natural white soap flakes dissolved in lukewarm water to preserve the chalk-pale timber tone.',
+        photoFilter: 'brightness(1.06) saturate(0.72) contrast(0.96)',
+        caption: 'Tavola 220 cm in traditional Danish white-soaped oak, keeping the timber chalky and pale.',
+      },
+      {
+        id: 'smoked-oak',
+        label: 'Smoked ammonia oak',
+        sku: 'K-001-SM',
+        swatchHex: '#5c4330',
+        frameSpec: 'Fumed Jutland heartwood oak, oiled',
+        surfaceSpec: 'Tannin-darkened grain with raw linseed oil',
+        materialShort: 'Smoked oak',
+        lead: '10–12 wk',
+        price: 2740,
+        careNote:
+          'Fumed colour runs deeply through the heartwood; feed lightly with raw linseed oil every twelve months.',
+        photoFilter: 'brightness(0.78) saturate(0.95) contrast(1.12) sepia(0.22)',
+        caption: 'Tavola 220 cm in ammonia-fumed Jutland oak—tannins darken evenly all the way through.',
+      },
+    ],
     joineryNote:
       'Mortise-and-tenon legs secured with offset oak drawbore pegs; legs unbolt cleanly for stairwell access.',
     careNote:
@@ -173,6 +237,56 @@ export const PRODUCT_CATALOGUE: Record<ProductId, ProductSpec> = {
     weight: '14 kg',
     warranty: '15 years, then we still answer',
     finishes: ['Oiled oak / Undyed bouclé', 'Soaped oak / Undyed bouclé', 'Oiled oak / Normandy linen'],
+    variants: [
+      {
+        id: 'oiled-boucle',
+        label: 'Oiled oak / Undyed bouclé',
+        sku: 'K-002-OB',
+        swatchHex: '#b98b56',
+        secondaryHex: '#ede6da',
+        frameSpec: 'Steam-bent oak, oiled',
+        surfaceSpec: 'Undyed Porto wool bouclé (640 gsm)',
+        materialShort: 'Oak · bouclé',
+        lead: '6–8 wk',
+        price: 1240,
+        careNote:
+          'Brush wool bouclé softly with a garment brush twice a year. Wipe oiled oak arms with a damp cloth.',
+        photoFilter: 'none',
+        caption: 'Nord chair in oiled oak and undyed Porto bouclé. Dimensions as measured, not as marketed.',
+      },
+      {
+        id: 'soaped-boucle',
+        label: 'Soaped oak / Undyed bouclé',
+        sku: 'K-002-SB',
+        swatchHex: '#dfd0b6',
+        secondaryHex: '#ede6da',
+        frameSpec: 'Steam-bent oak, white-soaped',
+        surfaceSpec: 'Undyed Porto wool bouclé (640 gsm)',
+        materialShort: 'Pale oak · bouclé',
+        lead: '7–9 wk',
+        price: 1290,
+        careNote:
+          'Refresh pale oak rails annually with natural soap flakes; brush bouclé gently along the loop nap.',
+        photoFilter: 'brightness(1.06) saturate(0.75) contrast(0.96)',
+        caption: 'Nord chair in pale soap-washed oak frame paired with raw Porto wool bouclé.',
+      },
+      {
+        id: 'oiled-linen',
+        label: 'Oiled oak / Normandy linen',
+        sku: 'K-002-OL',
+        swatchHex: '#b98b56',
+        secondaryHex: '#c7bba8',
+        frameSpec: 'Steam-bent oak, oiled',
+        surfaceSpec: 'Stonewashed Normandy flax linen (480 gsm)',
+        materialShort: 'Oak · linen',
+        lead: '6–8 wk',
+        price: 1190,
+        careNote:
+          'Unzip linen cushions for cool delicate wash; wipe oiled oak arms with a wrung cotton cloth.',
+        photoFilter: 'sepia(0.14) saturate(0.88) contrast(1.03)',
+        caption: 'Nord chair in oiled Jutland oak upholstered in crisp stonewashed Normandy flax linen.',
+      },
+    ],
     joineryNote:
       'Wedged through-tenons on the armrest transitions; glued once and mechanically locked with contrasting heartwood wedges.',
     careNote:
@@ -229,6 +343,56 @@ export const PRODUCT_CATALOGUE: Record<ProductId, ProductSpec> = {
     weight: '58 kg',
     warranty: '15 years frame, spare covers stocked permanently',
     finishes: ['Unbleached flax linen', 'Chalk linen', 'Oatmeal wool-linen weave'],
+    variants: [
+      {
+        id: 'unbleached-flax',
+        label: 'Unbleached flax linen',
+        sku: 'K-003-UF',
+        swatchHex: '#c9bda8',
+        secondaryHex: '#b98b56',
+        frameSpec: 'Concealed oak & beech plinth',
+        surfaceSpec: '480 gsm unbleached Normandy flax linen',
+        materialShort: 'Normandy linen',
+        lead: '10–12 wk',
+        price: 3150,
+        careNote:
+          'Vacuum weekly with soft brush nozzle. Cold gentle wash covers and refit slightly damp to preserve drape.',
+        photoFilter: 'none',
+        caption: 'Mira three-seat edition with unbleached Normandy flax covers.',
+      },
+      {
+        id: 'chalk-linen',
+        label: 'Chalk linen',
+        sku: 'K-003-CL',
+        swatchHex: '#ece8df',
+        secondaryHex: '#b98b56',
+        frameSpec: 'Concealed oak & beech plinth',
+        surfaceSpec: 'Sun-washed chalk Normandy linen (480 gsm)',
+        materialShort: 'Chalk linen',
+        lead: '10–12 wk',
+        price: 3220,
+        careNote:
+          'Wash removable chalk slipcovers cold at 30°C with mild pH-neutral soap and air-dry out of harsh midday sun.',
+        photoFilter: 'brightness(1.08) saturate(0.72) contrast(0.98)',
+        caption: 'Mira three-seat sofa finished in cool chalk-toned stonewashed linen slipcovers.',
+      },
+      {
+        id: 'oatmeal-wool',
+        label: 'Oatmeal wool-linen weave',
+        sku: 'K-003-OW',
+        swatchHex: '#9e8e78',
+        secondaryHex: '#b98b56',
+        frameSpec: 'Concealed oak & beech plinth',
+        surfaceSpec: 'Heavyweight Porto wool & flax weave (590 gsm)',
+        materialShort: 'Wool-linen weave',
+        lead: '12–14 wk',
+        price: 3420,
+        careNote:
+          'Brush wool-linen covers seasonally or spot-clean with cool water; dry-clean removable panels if needed.',
+        photoFilter: 'brightness(0.9) saturate(1.08) sepia(0.18) contrast(1.05)',
+        caption: 'Mira three-seat sofa tailored in coarse oatmeal wool-linen from Porto and Normandy.',
+      },
+    ],
     joineryNote:
       'Corner-blocked solid timber frame reinforced with pegged dowels; zero particleboard or stapled chipboard.',
     careNote:
@@ -278,6 +442,40 @@ export const PRODUCT_CATALOGUE: Record<ProductId, ProductSpec> = {
     weight: '47 kg',
     warranty: '15 years structural, expandable bays available',
     finishes: ['Oiled walnut / Blackened steel', 'Oiled oak / Blackened steel'],
+    variants: [
+      {
+        id: 'walnut-steel',
+        label: 'Oiled walnut / Blackened steel',
+        sku: 'K-004-WS',
+        swatchHex: '#5e402c',
+        secondaryHex: '#252422',
+        frameSpec: '8 mm hot-rolled blackened steel uprights',
+        surfaceSpec: 'Solid European walnut shelves, 28 mm',
+        materialShort: 'Walnut · steel',
+        lead: '4–6 wk',
+        price: 1690,
+        careNote:
+          'Dust steel with dry cloth; keep walnut out of direct radiator heat and re-oil shelves every two years.',
+        photoFilter: 'none',
+        caption: 'Stakk two-bay configuration in oiled European walnut and hot-rolled blackened steel.',
+      },
+      {
+        id: 'oak-steel',
+        label: 'Oiled oak / Blackened steel',
+        sku: 'K-004-OS',
+        swatchHex: '#b98b56',
+        secondaryHex: '#252422',
+        frameSpec: '8 mm hot-rolled blackened steel uprights',
+        surfaceSpec: 'Solid quarter-sawn Jutland oak shelves, 28 mm',
+        materialShort: 'Oak · steel',
+        lead: '4–6 wk',
+        price: 1540,
+        careNote:
+          'Wipe oak shelves with a lightly damp cloth and feed with cold-pressed linseed oil every two years.',
+        photoFilter: 'brightness(1.08) saturate(0.84) contrast(0.95)',
+        caption: 'Stakk two-bay shelving fitted with lighter oiled Jutland oak planks on blackened steel.',
+      },
+    ],
     joineryNote:
       'Machined brass pins drop directly into slotted steel uprights—expandable left or right in 80 cm increments.',
     careNote:
@@ -327,6 +525,40 @@ export const PRODUCT_CATALOGUE: Record<ProductId, ProductSpec> = {
     weight: '2.1 kg',
     warranty: '15 years electrical & brass hardware',
     finishes: ['Unlacquered brass / Warm washi', 'Aged bronze / Warm washi'],
+    variants: [
+      {
+        id: 'unlacquered-brass',
+        label: 'Unlacquered brass / Warm washi',
+        sku: 'K-005-UB',
+        swatchHex: '#c9a45c',
+        secondaryHex: '#f3ede0',
+        frameSpec: 'Solid unlacquered brushed brass',
+        surfaceSpec: 'Hand-formed double-ply kozo washi',
+        materialShort: 'Washi · brass',
+        lead: 'In stock',
+        price: 420,
+        careNote:
+          'Dust paper shade gently with a feather duster or dry brush. Never polish brass unless bright sheen is desired.',
+        photoFilter: 'none',
+        caption: 'Halo 42 cm shade with unlacquered brushed brass collar and braided linen suspension cord.',
+      },
+      {
+        id: 'aged-bronze',
+        label: 'Aged bronze / Warm washi',
+        sku: 'K-005-AB',
+        swatchHex: '#5a4a3a',
+        secondaryHex: '#f3ede0',
+        frameSpec: 'Hand-patinated dark bronze collar',
+        surfaceSpec: 'Hand-formed double-ply kozo washi',
+        materialShort: 'Washi · bronze',
+        lead: '2–3 wk',
+        price: 460,
+        careNote:
+          'Wipe dark patinated bronze lightly with a dry cloth only; avoid abrasive metal polishes on the finish.',
+        photoFilter: 'brightness(0.9) sepia(0.22) contrast(1.08)',
+        caption: 'Halo 42 cm shade suspended from a hand-patinated dark bronze canopy and ring.',
+      },
+    ],
     joineryNote:
       'Spun brass top ring and spring-wire ribs assemble without glue so damaged paper shades can be swapped in minutes.',
     careNote:
@@ -376,6 +608,38 @@ export const PRODUCT_CATALOGUE: Record<ProductId, ProductSpec> = {
     weight: '26 kg',
     warranty: '15 years stone cutting & fitting',
     finishes: ['Warm ivory Tivoli travertine', 'Silver-veined travertine'],
+    variants: [
+      {
+        id: 'warm-ivory',
+        label: 'Warm ivory Tivoli travertine',
+        sku: 'K-006-WI',
+        swatchHex: '#dfd5c3',
+        frameSpec: 'Interlocking 24 mm Roman travertine plinth',
+        surfaceSpec: 'Unfilled matte-honed warm ivory stone',
+        materialShort: 'Ivory travertine',
+        lead: '3–4 wk',
+        price: 680,
+        careNote:
+          'Blot coffee or wine promptly; clean using pH-neutral stone soap. Avoid vinegar or citrus cleaners.',
+        photoFilter: 'none',
+        caption: 'Pietra side table in warm ivory Tivoli travertine showing open mineral pores along the bevel.',
+      },
+      {
+        id: 'silver-veined',
+        label: 'Silver-veined travertine',
+        sku: 'K-006-SV',
+        swatchHex: '#9c9b94',
+        frameSpec: 'Interlocking 24 mm Roman silver travertine plinth',
+        surfaceSpec: 'Unfilled matte-honed cool grey-veined stone',
+        materialShort: 'Silver travertine',
+        lead: '4–6 wk',
+        price: 740,
+        careNote:
+          'Wipe cool silver-veined travertine with pH-neutral Marseilles soap; natural pores deepen with everyday patina.',
+        photoFilter: 'saturate(0.32) brightness(0.93) contrast(1.08)',
+        caption: 'Pietra side table cut from mineral-rich cool silver-veined Roman travertine.',
+      },
+    ],
     joineryNote:
       'Precision-milled dry slot base with concealed cork pads; ships in a timber crate and assembles without tools.',
     careNote:
@@ -406,6 +670,36 @@ export const PRODUCT_CATALOGUE: Record<ProductId, ProductSpec> = {
 // Backwards-compatible exports for existing helpers
 export const PRODUCTS = PRODUCT_CATALOGUE;
 export const PRODUCT_LIST: ProductSpec[] = Object.values(PRODUCT_CATALOGUE);
+
+export function resolveProductFinish(productId: ProductId, finishKeyOrLabel?: string): FinishVariant {
+  const product = PRODUCT_CATALOGUE[productId];
+  const fallback = product.variants[0];
+  if (!finishKeyOrLabel) return fallback;
+  const trimmed = finishKeyOrLabel.trim();
+  const match = product.variants.find(
+    v => v.id === trimmed || v.label.toLowerCase() === trimmed.toLowerCase()
+  );
+  return match || fallback;
+}
+
+export function makeVariantKey(id: ProductId, finishId?: string): string {
+  const variant = resolveProductFinish(id, finishId);
+  return `${id}::${variant.id}`;
+}
+
+export function parseVariantKey(
+  rawKey: string
+): { id: ProductId; variant: FinishVariant; key: string } | null {
+  const [rawId, rawFinish] = rawKey.split('::');
+  if (!rawId || !(rawId in PRODUCT_CATALOGUE)) return null;
+  const id = rawId as ProductId;
+  const variant = resolveProductFinish(id, rawFinish);
+  return {
+    id,
+    variant,
+    key: `${id}::${variant.id}`,
+  };
+}
 
 export interface MaterialEntry {
   no: string;

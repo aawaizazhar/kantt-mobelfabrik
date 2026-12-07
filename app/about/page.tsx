@@ -3,13 +3,28 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CRAFTSPEOPLE, IMAGES, STUDIO_INFO, TIMELINE } from '@/lib/data';
-import { buildBreadcrumbJsonLd, buildMetadata } from '@/lib/seo';
+import { buildAboutPageJsonLd, buildBreadcrumbJsonLd, buildMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'About the Workshop — Copenhagen Since 1987',
+  title: 'About the Workshop — Est. 1987',
   description:
-    'Founded in 1987 on Refshaleøen, KANT Møbelfabrik builds and repairs eleven furniture pieces with a permanent four-person Copenhagen workshop team.',
+    'Founded on Refshaleøen in 1987, KANT Møbelfabrik builds and repairs eleven Copenhagen furniture pieces. Meet our workshop team or visit Bredgade 24.',
   path: '/about',
+  type: 'website',
+  image: {
+    url: IMAGES.showroomBredgade,
+    width: 1600,
+    height: 900,
+    alt: 'KANT Møbelfabrik showroom on Bredgade 24 in Copenhagen',
+  },
+  keywords: [
+    'KANT Møbelfabrik',
+    'Copenhagen furniture workshop',
+    'Danish cabinetmakers',
+    'Refshaleøen workshop',
+    'Bredgade showroom',
+    'heirloom furniture repair',
+  ],
 });
 
 export default function AboutPage() {
@@ -17,9 +32,14 @@ export default function AboutPage() {
     { name: 'Home', path: '/' },
     { name: 'About', path: '/about' },
   ]);
+  const aboutPageJsonLd = buildAboutPageJsonLd();
 
   return (
     <main id="top">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutPageJsonLd) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}

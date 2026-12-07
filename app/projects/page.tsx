@@ -2,13 +2,28 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { ProjectsGallery } from '@/components/ProjectsGallery';
-import { buildBreadcrumbJsonLd, buildMetadata } from '@/lib/seo';
+import { PROJECTS } from '@/lib/data';
+import { buildBreadcrumbJsonLd, buildMetadata, buildProjectsCollectionJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Projects & Case Studies — In Situ Installations',
+  title: 'Projects & Case Studies',
   description:
-    'Documented residential, hospitality, and private library installations featuring KANT Møbelfabrik solid oak tables, seating, lighting, and shelving.',
+    'Explore documented Nordic residential, hospitality, and library interiors furnished with KANT Møbelfabrik solid oak tables, seating, and lighting.',
   path: '/projects',
+  type: 'website',
+  image: {
+    url: PROJECTS[0].image,
+    width: 1200,
+    height: 900,
+    alt: PROJECTS[0].imageAlt,
+  },
+  keywords: [
+    'KANT Møbelfabrik projects',
+    'Nordic interior architecture',
+    'Danish oak contract furniture',
+    'Scandinavian hospitality interiors',
+    'bespoke furniture installations',
+  ],
 });
 
 export default function ProjectsPage() {
@@ -16,9 +31,14 @@ export default function ProjectsPage() {
     { name: 'Home', path: '/' },
     { name: 'Projects', path: '/projects' },
   ]);
+  const collectionJsonLd = buildProjectsCollectionJsonLd();
 
   return (
     <main id="top">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}

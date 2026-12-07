@@ -5,6 +5,7 @@ import { useStore } from '@/lib/store';
 import { IMAGES, PRODUCTS, POLICY } from '@/lib/data';
 import { Button } from '@/components/Button';
 import { Lightbox } from '@/components/Lightbox';
+import { WishlistButton } from '@/components/WishlistButton';
 
 export function Cover() {
   const { addCart } = useStore();
@@ -93,6 +94,7 @@ export function Cover() {
           <div className="flex flex-col items-end gap-2.5">
             <span className="cap-right">
               <strong className="price tabular-nums">€ 1,240</strong>
+              <WishlistButton id="nord" name="Nord lounge chair" variant="button" />
               <Button variant="primary" onClick={() => addCart('nord')}>
                 Add to order
               </Button>

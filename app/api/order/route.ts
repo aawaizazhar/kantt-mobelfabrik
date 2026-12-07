@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { PRODUCT_CATALOGUE, ProductId } from '@/lib/data';
+import { PRODUCT_CATALOGUE, ProductId, resolveProductFinish } from '@/lib/data';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -32,7 +32,16 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Please enter a valid email address.' }, { status: 400 });
   }
 
-  const verifiedItems: { id: ProductId; no: string; name: string; quantity: number; unitPrice: number; lineTotal: number }[] = [];
+  const verifiedItems: {
+    id: ProductId;
+    no: string;
+    name: string;
+    finish: string;
+    sku: string;
+    quantity: number;
+    unitPrice: number;
+    lineTotal: number;
+  }[] = [];
   let authoritativeTotal = 0;
   let itemCount = 0;
 
@@ -42,6 +51,7 @@ export async function POST(req: NextRequest) {
     }
     const itemObj = entry as Record<string, unknown>;
     const id = typeof itemObj.id === 'string' ? itemObj.id : '';
+    const finishRaw = typeof itemObj.finish === 'string' ? itemObj.finish : undefined;
     const quantity = itemObj.quantity;
 
     if (!(id in PRODUCT_CATALOGUE)) {
@@ -52,15 +62,18 @@ export async function POST(req: NextRequest) {
     }
 
     const product = PRODUCT_CATALOGUE[id as ProductId];
-    const lineTotal = product.price * quantity;
+    const variant = resolveProductFinish(product.id, finishRaw);
+    const lineTotal = variant.price * quantity;
     authoritativeTotal += lineTotal;
     itemCount += quantity;
     verifiedItems.push({
       id: product.id,
       no: product.no,
       name: product.name,
+      finish: variant.label,
+      sku: variant.sku,
       quantity,
-      unitPrice: product.price,
+      unitPrice: variant.price,
       lineTotal,
     });
   }

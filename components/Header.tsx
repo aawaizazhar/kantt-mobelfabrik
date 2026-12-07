@@ -7,7 +7,7 @@ import { useStore } from '@/lib/store';
 import { PRODUCT_LIST } from '@/lib/data';
 
 export function Header() {
-  const { cartQty, setDrawerOpen, isMenuOpen, setMenuOpen } = useStore();
+  const { cartQty, setDrawerOpen, wishlistCount, setWishlistOpen, isMenuOpen, setMenuOpen } = useStore();
   const pathname = usePathname();
   const [openMenuState, setOpenMenuState] = useState<{
     menu: 'catalogue' | 'craft';
@@ -165,14 +165,25 @@ export function Header() {
 
         <div className="head-right shrink-0">
           <button
+            type="button"
+            id="savedBtn"
+            className="whitespace-nowrap shrink-0 tabular-nums"
+            aria-label={`Open saved pieces, ${wishlistCount} items`}
+            onClick={() => setWishlistOpen(true)}
+          >
+            Saved <b>({wishlistCount})</b>
+          </button>
+          <button
+            type="button"
             id="cartBtn"
-            className="whitespace-nowrap shrink-0"
+            className="whitespace-nowrap shrink-0 tabular-nums"
             aria-label={`Open order slip, ${cartQty} items`}
             onClick={() => setDrawerOpen(true)}
           >
             Order slip <b>({cartQty})</b>
           </button>
           <button
+            type="button"
             className="burger"
             id="burger"
             aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -209,6 +220,13 @@ export function Header() {
           <Link href="/contact" onClick={() => setMenuOpen(false)}>
             <span className="mono">06</span> Order Desk &amp; Contact
           </Link>
+          <button
+            type="button"
+            className="mnav-action"
+            onClick={() => setWishlistOpen(true)}
+          >
+            <span className="mono">07</span> Saved Pieces ({wishlistCount})
+          </button>
         </nav>
       </div>
     </>
