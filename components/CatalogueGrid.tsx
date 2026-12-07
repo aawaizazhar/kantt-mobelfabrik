@@ -54,7 +54,7 @@ export function CatalogueGrid() {
       </div>
 
       <div className="cat-grid">
-        {filtered.map(piece => {
+        {filtered.map((piece, idx) => {
           const activeVariant = resolveProductFinish(piece.id, selectedFinishes[piece.id]);
           const pieceHref = `/pieces/${piece.slug}?finish=${encodeURIComponent(activeVariant.id)}`;
 
@@ -62,16 +62,15 @@ export function CatalogueGrid() {
             <article className="cat-card" key={piece.id} data-peek={piece.id}>
               <Link href={pieceHref} className="cat-card-media">
                 <Image
-                  src={piece.image}
-                  alt={`${piece.imageAlt} — ${activeVariant.label}`}
+                  key={`${piece.id}-${activeVariant.id}`}
+                  src={activeVariant.image}
+                  alt={activeVariant.imageAlt}
                   width={800}
                   height={800}
-                  sizes="(max-width: 640px) 100vw, (max-width: 1060px) 50vw, 33vw"
+                  priority={idx < 3}
+                  loading={idx >= 3 ? 'lazy' : undefined}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1060px) 48vw, 32vw"
                   referrerPolicy="no-referrer"
-                  style={{
-                    filter: activeVariant.photoFilter,
-                    transition: 'filter 0.25s ease, transform 0.6s var(--ease)',
-                  }}
                 />
               </Link>
               <div className="cat-card-meta">
@@ -124,6 +123,20 @@ export function CatalogueGrid() {
                   <span className="cat-swatch-sku tabular-nums">{activeVariant.sku}</span>
                 </div>
                 <p className="cat-swatch-label truncate">{activeVariant.label}</p>
+                <dl className="cat-spec-mini">
+                  <div>
+                    <dt>Structure</dt>
+                    <dd className="truncate" title={activeVariant.frameSpec}>
+                      {activeVariant.frameSpec}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Surface</dt>
+                    <dd className="truncate" title={activeVariant.surfaceSpec}>
+                      {activeVariant.surfaceSpec}
+                    </dd>
+                  </div>
+                </dl>
               </div>
 
               <div className="cat-card-foot">

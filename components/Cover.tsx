@@ -58,9 +58,9 @@ export function Cover() {
         </p>
       </aside>
 
-      <figure>
+      <figure data-reveal>
         <Lightbox aspectRatio="5/4">
-          <div className="cover-frame" data-reveal>
+          <div className="cover-frame">
             <span className="dim dim-x">
               <i className="dim-label">W: 72 cm</i>
             </span>

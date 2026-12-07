@@ -6,6 +6,33 @@ import projectAarhusImg from '@/src/assets/images/project_aarhus_library_1796385
 import projectFrederiksbergImg from '@/src/assets/images/project_frederiksberg_house_1796385498480.jpg';
 import projectSkagenImg from '@/src/assets/images/project_skagen_inn_1796385499063.jpg';
 
+import tavolaOiledImg from '@/src/assets/images/tavola_oiled_oak.png';
+import tavolaSoapedImg from '@/src/assets/images/tavola_soaped_table_1796676183314.jpg';
+import tavolaSmokedImg from '@/src/assets/images/tavola_smoked_table_1796676182961.jpg';
+
+import nordOiledImg from '@/src/assets/images/nord_oiled_boucle.png';
+import nordSoapedImg from '@/src/assets/images/nord_soaped_chair_1796676182087.jpg';
+import nordLinenImg from '@/src/assets/images/nord_linen_chair_1796676183034.jpg';
+import nordTenonImg from '@/src/assets/images/nord_wedged_tenon_detail.png';
+import nordBoucleImg from '@/src/assets/images/nord_boucle_macro.png';
+
+import miraUnbleachedImg from '@/src/assets/images/mira_unbleached_flax.png';
+import miraChalkImg from '@/src/assets/images/mira_chalk_sofa_1796676184449.jpg';
+import miraOatmealImg from '@/src/assets/images/mira_oatmeal_sofa_1796676184074.jpg';
+
+import stakkWalnutImg from '@/src/assets/images/stakk_walnut_steel.png';
+import stakkOakImg from '@/src/assets/images/stakk_oak_steel_1796675348953.jpg';
+
+import haloBrassImg from '@/src/assets/images/halo_unlacquered_brass.png';
+import haloBronzeImg from '@/src/assets/images/halo_aged_bronze_1796675350197.jpg';
+
+import pietraIvoryImg from '@/src/assets/images/pietra_warm_ivory.png';
+import pietraSilverImg from '@/src/assets/images/pietra_silver_travertine_1796675350359.jpg';
+
+import inSituNorrebroImg from '@/src/assets/images/insitu_norrebro_flat.png';
+import inSituMalmoImg from '@/src/assets/images/insitu_malmo_table.png';
+import workshopQueueImg from '@/src/assets/images/workshop_delivery_queue.png';
+
 export type ImageAsset = string | StaticImageData;
 
 export const STUDIO_INFO = {
@@ -24,17 +51,17 @@ export const STUDIO_INFO = {
 } as const;
 
 export const IMAGES = {
-  tavola: 'https://image.qwenlm.ai/public_source/2ce2bf73-1a65-4552-ac93-1e453ac66d67/138e46197-ca15-4333-96f1-edb9c6634fb4.png',
-  nord: 'https://image.qwenlm.ai/public_source/2ce2bf73-1a65-4552-ac93-1e453ac66d67/119a7c919-0bf1-4977-afdf-16aff5910f3a.png',
-  mira: 'https://image.qwenlm.ai/public_source/2ce2bf73-1a65-4552-ac93-1e453ac66d67/18fddc790-c7b0-411a-8391-95e3164dd0f4.png',
-  stakk: 'https://image.qwenlm.ai/public_source/2ce2bf73-1a65-4552-ac93-1e453ac66d67/19b28e1ba-8bd1-46ea-a1a8-8cd392889222.png',
-  halo: 'https://image.qwenlm.ai/public_source/2ce2bf73-1a65-4552-ac93-1e453ac66d67/156714f2a-8a52-476e-97c5-b20b623d272d.png',
-  pietra: 'https://image.qwenlm.ai/public_source/2ce2bf73-1a65-4552-ac93-1e453ac66d67/1c2d3ab93-25fc-440b-bbe3-54fc18495be2.png',
-  nordTenon: 'https://image.qwenlm.ai/public_source/2ce2bf73-1a65-4552-ac93-1e453ac66d67/15da6765e-c2f8-4bfe-a129-e5edb31f7cd1.png',
-  nordBoucle: 'https://image.qwenlm.ai/public_source/2ce2bf73-1a65-4552-ac93-1e453ac66d67/136ecd71d-561d-42c0-ab8f-1bc5659efc4a.png',
-  inSituNorrebro: 'https://image.qwenlm.ai/public_source/2ce2bf73-1a65-4552-ac93-1e453ac66d67/1fe6e8279-5290-4187-8fda-a2e63ab49e80.png',
-  inSituMalmo: 'https://image.qwenlm.ai/public_source/2ce2bf73-1a65-4552-ac93-1e453ac66d67/11c5645b2-6dca-4152-80eb-6e5304848692.png',
-  workshopQueue: 'https://image.qwenlm.ai/public_source/2ce2bf73-1a65-4552-ac93-1e453ac66d67/17fa8f64c-db76-46ef-9643-cac872e517a0.png',
+  tavola: tavolaOiledImg,
+  nord: nordOiledImg,
+  mira: miraUnbleachedImg,
+  stakk: stakkWalnutImg,
+  halo: haloBrassImg,
+  pietra: pietraIvoryImg,
+  nordTenon: nordTenonImg,
+  nordBoucle: nordBoucleImg,
+  inSituNorrebro: inSituNorrebroImg,
+  inSituMalmo: inSituMalmoImg,
+  workshopQueue: workshopQueueImg,
   workshopSteam: workshopSteamImg,
   showroomBredgade: showroomBredgadeImg,
   projectAarhus: projectAarhusImg,
@@ -65,7 +92,8 @@ export interface FinishVariant {
   lead: string;
   price: number;
   careNote: string;
-  photoFilter: string;
+  image: ImageAsset;
+  imageAlt: string;
   caption: string;
 }
 
@@ -147,7 +175,8 @@ export const PRODUCT_CATALOGUE: Record<ProductId, ProductSpec> = {
         price: 2480,
         careNote:
           'Wipe daily with a wrung cotton cloth. Re-oil once every twelve months with cold-pressed linseed oil.',
-        photoFilter: 'none',
+        image: IMAGES.tavola,
+        imageAlt: 'Tavola dining table in oiled natural Jutland oak',
         caption: 'Tavola 220 cm edition in oiled Jutland oak. Full-length staves matched by grain.',
       },
       {
@@ -162,7 +191,8 @@ export const PRODUCT_CATALOGUE: Record<ProductId, ProductSpec> = {
         price: 2560,
         careNote:
           'Clean using mild natural white soap flakes dissolved in lukewarm water to preserve the chalk-pale timber tone.',
-        photoFilter: 'brightness(1.06) saturate(0.72) contrast(0.96)',
+        image: tavolaSoapedImg,
+        imageAlt: 'Tavola dining table in pale soap-treated Jutland oak in studio light',
         caption: 'Tavola 220 cm in traditional Danish white-soaped oak, keeping the timber chalky and pale.',
       },
       {
@@ -177,7 +207,8 @@ export const PRODUCT_CATALOGUE: Record<ProductId, ProductSpec> = {
         price: 2740,
         careNote:
           'Fumed colour runs deeply through the heartwood; feed lightly with raw linseed oil every twelve months.',
-        photoFilter: 'brightness(0.78) saturate(0.95) contrast(1.12) sepia(0.22)',
+        image: tavolaSmokedImg,
+        imageAlt: 'Tavola dining table in dark smoked ammonia Jutland oak',
         caption: 'Tavola 220 cm in ammonia-fumed Jutland oak—tannins darken evenly all the way through.',
       },
     ],
@@ -251,7 +282,8 @@ export const PRODUCT_CATALOGUE: Record<ProductId, ProductSpec> = {
         price: 1240,
         careNote:
           'Brush wool bouclé softly with a garment brush twice a year. Wipe oiled oak arms with a damp cloth.',
-        photoFilter: 'none',
+        image: IMAGES.nord,
+        imageAlt: 'Nord lounge chair in oiled oak and undyed Porto wool bouclé',
         caption: 'Nord chair in oiled oak and undyed Porto bouclé. Dimensions as measured, not as marketed.',
       },
       {
@@ -267,7 +299,8 @@ export const PRODUCT_CATALOGUE: Record<ProductId, ProductSpec> = {
         price: 1290,
         careNote:
           'Refresh pale oak rails annually with natural soap flakes; brush bouclé gently along the loop nap.',
-        photoFilter: 'brightness(1.06) saturate(0.75) contrast(0.96)',
+        image: nordSoapedImg,
+        imageAlt: 'Nord lounge chair in pale soap-treated steam-bent oak and undyed wool bouclé',
         caption: 'Nord chair in pale soap-washed oak frame paired with raw Porto wool bouclé.',
       },
       {
@@ -283,7 +316,8 @@ export const PRODUCT_CATALOGUE: Record<ProductId, ProductSpec> = {
         price: 1190,
         careNote:
           'Unzip linen cushions for cool delicate wash; wipe oiled oak arms with a wrung cotton cloth.',
-        photoFilter: 'sepia(0.14) saturate(0.88) contrast(1.03)',
+        image: nordLinenImg,
+        imageAlt: 'Nord lounge chair in oiled oak with stonewashed Normandy flax linen cushions',
         caption: 'Nord chair in oiled Jutland oak upholstered in crisp stonewashed Normandy flax linen.',
       },
     ],
@@ -357,7 +391,8 @@ export const PRODUCT_CATALOGUE: Record<ProductId, ProductSpec> = {
         price: 3150,
         careNote:
           'Vacuum weekly with soft brush nozzle. Cold gentle wash covers and refit slightly damp to preserve drape.',
-        photoFilter: 'none',
+        image: IMAGES.mira,
+        imageAlt: 'Mira three-seat sofa in unbleached Normandy flax linen',
         caption: 'Mira three-seat edition with unbleached Normandy flax covers.',
       },
       {
@@ -373,14 +408,15 @@ export const PRODUCT_CATALOGUE: Record<ProductId, ProductSpec> = {
         price: 3220,
         careNote:
           'Wash removable chalk slipcovers cold at 30°C with mild pH-neutral soap and air-dry out of harsh midday sun.',
-        photoFilter: 'brightness(1.08) saturate(0.72) contrast(0.98)',
+        image: miraChalkImg,
+        imageAlt: 'Mira three-seat oak-plinth sofa in crisp chalk Normandy linen',
         caption: 'Mira three-seat sofa finished in cool chalk-toned stonewashed linen slipcovers.',
       },
       {
         id: 'oatmeal-wool',
         label: 'Oatmeal wool-linen weave',
         sku: 'K-003-OW',
-        swatchHex: '#9e8e78',
+        swatchHex: '#7d7263',
         secondaryHex: '#b98b56',
         frameSpec: 'Concealed oak & beech plinth',
         surfaceSpec: 'Heavyweight Porto wool & flax weave (590 gsm)',
@@ -389,7 +425,8 @@ export const PRODUCT_CATALOGUE: Record<ProductId, ProductSpec> = {
         price: 3420,
         careNote:
           'Brush wool-linen covers seasonally or spot-clean with cool water; dry-clean removable panels if needed.',
-        photoFilter: 'brightness(0.9) saturate(1.08) sepia(0.18) contrast(1.05)',
+        image: miraOatmealImg,
+        imageAlt: 'Mira three-seat sofa tailored in textured dark oatmeal wool-linen weave',
         caption: 'Mira three-seat sofa tailored in coarse oatmeal wool-linen from Porto and Normandy.',
       },
     ],
@@ -456,7 +493,8 @@ export const PRODUCT_CATALOGUE: Record<ProductId, ProductSpec> = {
         price: 1690,
         careNote:
           'Dust steel with dry cloth; keep walnut out of direct radiator heat and re-oil shelves every two years.',
-        photoFilter: 'none',
+        image: IMAGES.stakk,
+        imageAlt: 'Stakk modular bookshelf in oiled European walnut and blackened steel',
         caption: 'Stakk two-bay configuration in oiled European walnut and hot-rolled blackened steel.',
       },
       {
@@ -472,7 +510,8 @@ export const PRODUCT_CATALOGUE: Record<ProductId, ProductSpec> = {
         price: 1540,
         careNote:
           'Wipe oak shelves with a lightly damp cloth and feed with cold-pressed linseed oil every two years.',
-        photoFilter: 'brightness(1.08) saturate(0.84) contrast(0.95)',
+        image: stakkOakImg,
+        imageAlt: 'Stakk modular bookshelf in pale oiled Jutland oak and blackened steel',
         caption: 'Stakk two-bay shelving fitted with lighter oiled Jutland oak planks on blackened steel.',
       },
     ],
@@ -539,7 +578,8 @@ export const PRODUCT_CATALOGUE: Record<ProductId, ProductSpec> = {
         price: 420,
         careNote:
           'Dust paper shade gently with a feather duster or dry brush. Never polish brass unless bright sheen is desired.',
-        photoFilter: 'none',
+        image: IMAGES.halo,
+        imageAlt: 'Halo pendant lamp in brushed unlacquered brass and kozo washi paper',
         caption: 'Halo 42 cm shade with unlacquered brushed brass collar and braided linen suspension cord.',
       },
       {
@@ -549,13 +589,14 @@ export const PRODUCT_CATALOGUE: Record<ProductId, ProductSpec> = {
         swatchHex: '#5a4a3a',
         secondaryHex: '#f3ede0',
         frameSpec: 'Hand-patinated dark bronze collar',
-        surfaceSpec: 'Hand-formed double-ply kozo washi',
+        surfaceSpec: 'Hand-formed pleated double-ply kozo washi',
         materialShort: 'Washi · bronze',
         lead: '2–3 wk',
         price: 460,
         careNote:
           'Wipe dark patinated bronze lightly with a dry cloth only; avoid abrasive metal polishes on the finish.',
-        photoFilter: 'brightness(0.9) sepia(0.22) contrast(1.08)',
+        image: haloBronzeImg,
+        imageAlt: 'Halo pendant lamp with dark patinated aged bronze collar and pleated washi shade',
         caption: 'Halo 42 cm shade suspended from a hand-patinated dark bronze canopy and ring.',
       },
     ],
@@ -621,14 +662,15 @@ export const PRODUCT_CATALOGUE: Record<ProductId, ProductSpec> = {
         price: 680,
         careNote:
           'Blot coffee or wine promptly; clean using pH-neutral stone soap. Avoid vinegar or citrus cleaners.',
-        photoFilter: 'none',
+        image: IMAGES.pietra,
+        imageAlt: 'Pietra low side table in warm ivory Tivoli travertine',
         caption: 'Pietra side table in warm ivory Tivoli travertine showing open mineral pores along the bevel.',
       },
       {
         id: 'silver-veined',
         label: 'Silver-veined travertine',
         sku: 'K-006-SV',
-        swatchHex: '#9c9b94',
+        swatchHex: '#8d8e88',
         frameSpec: 'Interlocking 24 mm Roman silver travertine plinth',
         surfaceSpec: 'Unfilled matte-honed cool grey-veined stone',
         materialShort: 'Silver travertine',
@@ -636,7 +678,8 @@ export const PRODUCT_CATALOGUE: Record<ProductId, ProductSpec> = {
         price: 740,
         careNote:
           'Wipe cool silver-veined travertine with pH-neutral Marseilles soap; natural pores deepen with everyday patina.',
-        photoFilter: 'saturate(0.32) brightness(0.93) contrast(1.08)',
+        image: pietraSilverImg,
+        imageAlt: 'Pietra low side table in cool grey silver-veined Roman travertine',
         caption: 'Pietra side table cut from mineral-rich cool silver-veined Roman travertine.',
       },
     ],

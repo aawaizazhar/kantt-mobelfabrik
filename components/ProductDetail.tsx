@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { IMAGES } from '@/lib/data';
 import { useStore } from '@/lib/store';
 import { Button } from '@/components/Button';
 import { Lightbox } from '@/components/Lightbox';
@@ -88,11 +89,12 @@ export function ProductDetail() {
                   <span className="dim dim-y"><i className="dim-label">H: 84 cm</i></span>
                   <div className="cover-img">
                     <Image
-                      src="https://image.qwenlm.ai/public_source/2ce2bf73-1a65-4552-ac93-1e453ac66d67/119a7c919-0bf1-4977-afdf-16aff5910f3a.png"
+                      src={IMAGES.nord}
                       alt="Nord lounge chair, three-quarter view"
                       width={800}
                       height={800}
-                      sizes="(max-width: 1060px) 100vw, 50vw"
+                      loading="lazy"
+                      sizes="(max-width: 900px) 100vw, 48vw"
                       referrerPolicy="no-referrer"
                       style={{ width: '100%', aspectRatio: '1/1', objectFit: 'cover' }}
                     />
@@ -107,11 +109,12 @@ export function ProductDetail() {
             <figure data-reveal>
               <Lightbox aspectRatio="1/1">
                 <Image
-                  src="https://image.qwenlm.ai/public_source/2ce2bf73-1a65-4552-ac93-1e453ac66d67/15da6765e-c2f8-4bfe-a129-e5edb31f7cd1.png"
+                  src={IMAGES.nordTenon}
                   alt="Wedged tenon joint on the Nord armrest"
                   width={800}
                   height={800}
-                  sizes="(max-width: 1060px) 100vw, 50vw"
+                  loading="lazy"
+                  sizes="(max-width: 900px) 100vw, 48vw"
                   referrerPolicy="no-referrer"
                   style={{ width: '100%', aspectRatio: '1/1', objectFit: 'cover' }}
                 />
@@ -123,11 +126,12 @@ export function ProductDetail() {
             <figure data-reveal>
               <Lightbox aspectRatio="1/1">
                 <Image
-                  src="https://image.qwenlm.ai/public_source/2ce2bf73-1a65-4552-ac93-1e453ac66d67/136ecd71d-561d-42c0-ab8f-1bc5659efc4a.png"
+                  src={IMAGES.nordBoucle}
                   alt="Undyed wool bouclé, macro"
                   width={800}
                   height={800}
-                  sizes="(max-width: 1060px) 100vw, 50vw"
+                  loading="lazy"
+                  sizes="(max-width: 900px) 100vw, 48vw"
                   referrerPolicy="no-referrer"
                   style={{ width: '100%', aspectRatio: '1/1', objectFit: 'cover' }}
                 />

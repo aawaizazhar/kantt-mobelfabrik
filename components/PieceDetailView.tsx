@@ -159,8 +159,9 @@ export function PieceDetailView({
                         </span>
                         <div className="cover-img">
                           <Image
-                            src={item.src}
-                            alt={`${item.alt} — ${activeVariant.label}`}
+                            key={`${piece.id}-${activeVariant.id}`}
+                            src={activeVariant.image}
+                            alt={activeVariant.imageAlt}
                             width={900}
                             height={900}
                             priority
@@ -170,8 +171,6 @@ export function PieceDetailView({
                               width: '100%',
                               aspectRatio: item.aspectRatio || '1/1',
                               objectFit: 'cover',
-                              filter: activeVariant.photoFilter,
-                              transition: 'filter 0.25s ease',
                             }}
                           />
                           <span className="dim dim-seat">
@@ -187,7 +186,8 @@ export function PieceDetailView({
                         alt={item.alt}
                         width={900}
                         height={900}
-                        sizes="(max-width: 1060px) 100vw, 50vw"
+                        loading="lazy"
+                        sizes="(max-width: 900px) 100vw, 48vw"
                         referrerPolicy="no-referrer"
                         style={{ width: '100%', aspectRatio: item.aspectRatio || '1/1', objectFit: 'cover' }}
                       />
@@ -262,7 +262,8 @@ export function PieceDetailView({
                     alt={rel.imageAlt}
                     width={800}
                     height={800}
-                    sizes="(max-width: 640px) 100vw, 33vw"
+                    loading="lazy"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1060px) 48vw, 32vw"
                     referrerPolicy="no-referrer"
                   />
                 </Link>

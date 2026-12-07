@@ -13,72 +13,70 @@
   /* --sans and --mono are injected by Next.js via css variables in layout.tsx */
   --ease: cubic-bezier(0.19, 1, 0.22, 1);
 }
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-html {
-  scroll-behavior: smooth;
-}
-body {
-  background: var(--paper);
-  color: var(--ink);
-  font: 400 15.5px/1.6 var(--sans);
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-}
-::selection {
-  background: var(--ink);
-  color: var(--paper);
-}
-
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-::-webkit-scrollbar-track {
-  background: var(--paper);
-  border-left: 1px solid var(--line);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--ink);
-  border-radius: 0px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--acc);
-}
-
-* {
-  scrollbar-width: thin;
-  scrollbar-color: var(--ink) var(--paper);
-}
-
-img {
-  display: block;
-  max-width: 100%;
-}
-a {
-  color: inherit;
-  text-decoration: none;
-}
-button {
-  font-family: inherit;
-  cursor: pointer;
-  border: none;
-  background: none;
-  color: inherit;
-}
-ul {
-  list-style: none;
-}
-section {
-  scroll-margin-top: 84px;
-}
-:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 3px;
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 15.5px/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  img {
+    display: block;
+    max-width: 100%;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: inherit;
+  }
+  ul {
+    list-style: none;
+  }
+  section {
+    scroll-margin-top: 84px;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ink) var(--paper);
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--paper);
+    border-left: 1px solid var(--line);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--ink);
+    border-radius: 0px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--acc);
+  }
 }
 .mono {
   font-family: var(--mono);
@@ -380,7 +378,7 @@ body.menu-open .mnav {
   height: 1px;
   left: 58px;
   right: 0;
-  top: 18px;
+  top: 28px;
 }
 .dim-x::before,
 .dim-x::after {
@@ -398,7 +396,7 @@ body.menu-open .mnav {
   width: 1px;
   top: 52px;
   bottom: 0;
-  left: 18px;
+  left: 26px;
 }
 .dim-y::before,
 .dim-y::after {
@@ -421,12 +419,12 @@ body.menu-open .mnav {
 }
 .dim-x .dim-label {
   left: 50%;
-  top: -24px;
+  top: -21px;
   transform: translateX(-50%);
 }
 .dim-y .dim-label {
   top: 50%;
-  left: -16px;
+  left: -18px;
   transform: translateY(-50%) rotate(180deg);
   writing-mode: vertical-rl;
 }
@@ -1308,7 +1306,8 @@ footer {
   transition: opacity 0.8s ease, transform 0.9s var(--ease);
   transition-delay: var(--d, 0s);
 }
-[data-reveal].is-in {
+[data-reveal].is-in,
+.lightbox-child-wrapper [data-reveal] {
   opacity: 1;
   transform: none;
 }
@@ -1339,8 +1338,8 @@ footer {
   .masthead { flex-direction: column; align-items: flex-start; gap: 18px; }
   .mast-meta { align-items: flex-start; text-align: left; }
   .cover-frame { padding: 44px 0 0 44px; }
-  .dim-x { left: 44px; }
-  .dim-y { left: 12px; }
+  .dim-x { left: 44px; top: 24px; }
+  .dim-y { top: 44px; left: 22px; }
   .foot-grid { grid-template-columns: 1fr; }
   .notes.wrap, footer .wrap { padding-left: 28px; padding-right: 28px; }
 }
@@ -1732,6 +1731,33 @@ footer {
   font-size: 11px;
   letter-spacing: 0.08em;
   color: var(--ink);
+}
+.cat-spec-mini {
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px dotted var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cat-spec-mini > div {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+.cat-spec-mini dt {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink2);
+}
+.cat-spec-mini dd {
+  color: var(--ink);
+  min-width: 0;
 }
 .swatch-chip {
   width: 12px;

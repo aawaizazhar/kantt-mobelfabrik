@@ -59,7 +59,8 @@ export function StudioGateways() {
                   alt={item.alt}
                   width={800}
                   height={600}
-                  sizes="(max-width: 640px) 100vw, (max-width: 1060px) 50vw, 33vw"
+                  loading="lazy"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1060px) 48vw, 32vw"
                   referrerPolicy="no-referrer"
                 />
               </Link>

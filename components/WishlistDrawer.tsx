@@ -87,13 +87,12 @@ export function WishlistDrawer() {
                     aria-label={`Inspect ${p.name} in ${variant.label}`}
                   >
                     <Image
-                      src={p.image}
-                      alt={`${p.imageAlt} — ${variant.label}`}
+                      src={variant.image}
+                      alt={variant.imageAlt}
                       width={76}
                       height={76}
                       sizes="76px"
                       referrerPolicy="no-referrer"
-                      style={{ filter: variant.photoFilter }}
                     />
                   </Link>
                   <div className="w-main">

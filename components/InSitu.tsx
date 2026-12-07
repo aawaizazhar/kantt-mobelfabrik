@@ -1,5 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
+import { IMAGES } from '@/lib/data';
 
 export function InSitu() {
   return (
@@ -10,11 +11,13 @@ export function InSitu() {
       <div className="situ-grid">
         <figure className="s-fig s1" data-reveal>
           <Image
-            src="https://image.qwenlm.ai/public_source/2ce2bf73-1a65-4552-ac93-1e453ac66d67/1fe6e8279-5290-4187-8fda-a2e63ab49e80.png"
+            src={IMAGES.inSituNorrebro}
             alt="Nord chair by a window in a Copenhagen flat"
             width={800}
             height={1000}
-            sizes="(max-width: 1060px) 100vw, 33vw"
+            loading="lazy"
+            sizes="(max-width: 900px) 100vw, 48vw"
+            referrerPolicy="no-referrer"
             style={{ width: '100%', height: 'auto', aspectRatio: '4/5', objectFit: 'cover' }}
           />
           <figcaption className="figcap">
@@ -23,11 +26,13 @@ export function InSitu() {
         </figure>
         <figure className="s-fig s2" data-reveal style={{ '--d': '0.12s' } as React.CSSProperties}>
           <Image
-            src="https://image.qwenlm.ai/public_source/2ce2bf73-1a65-4552-ac93-1e453ac66d67/11c5645b2-6dca-4152-80eb-6e5304848692.png"
+            src={IMAGES.inSituMalmo}
             alt="Tavola table set with ceramic cups"
             width={800}
             height={800}
-            sizes="(max-width: 1060px) 100vw, 33vw"
+            loading="lazy"
+            sizes="(max-width: 900px) 100vw, 48vw"
+            referrerPolicy="no-referrer"
             style={{ width: '100%', height: 'auto', aspectRatio: '1/1', objectFit: 'cover' }}
           />
           <figcaption className="figcap">
@@ -36,11 +41,13 @@ export function InSitu() {
         </figure>
         <figure className="s-fig s3" data-reveal style={{ '--d': '0.1s' } as React.CSSProperties}>
           <Image
-            src="https://image.qwenlm.ai/public_source/2ce2bf73-1a65-4552-ac93-1e453ac66d67/17fa8f64c-db76-46ef-9643-cac872e517a0.png"
+            src={IMAGES.workshopQueue}
             alt="Finished chairs awaiting delivery in the Refshalevej workshop"
             width={1200}
             height={500}
-            sizes="(max-width: 1060px) 100vw, 33vw"
+            loading="lazy"
+            sizes="(max-width: 900px) 100vw, 82vw"
+            referrerPolicy="no-referrer"
             style={{ width: '100%', height: 'auto', aspectRatio: '21/9', objectFit: 'cover' }}
           />
           <figcaption className="figcap">

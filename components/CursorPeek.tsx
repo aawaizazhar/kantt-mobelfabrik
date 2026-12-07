@@ -94,7 +94,15 @@ export function CursorPeek() {
     >
       {peekData && (
         <div className="peek-card">
-          <Image src={IMAGES[peekData.id]} alt="" width={400} height={400} sizes="400px" referrerPolicy="no-referrer" style={{ width: '100%', aspectRatio: '1/1', objectFit: 'cover' }} />
+          <Image
+            src={IMAGES[peekData.id]}
+            alt=""
+            width={256}
+            height={256}
+            sizes="236px"
+            referrerPolicy="no-referrer"
+            style={{ width: '100%', aspectRatio: '1/1', objectFit: 'cover' }}
+          />
           <span>{PRODUCTS[peekData.id].no}: {PRODUCTS[peekData.id].name}</span>
         </div>
       )}

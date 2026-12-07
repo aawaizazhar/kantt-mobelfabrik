@@ -39,7 +39,7 @@ export function ProjectsGallery() {
       </div>
 
       <div className="proj-grid">
-        {items.map(project => (
+        {items.map((project, idx) => (
           <article className="proj-card" key={project.slug}>
             <Link href={`/projects/${project.slug}`} className="proj-img block">
               <Image
@@ -47,7 +47,9 @@ export function ProjectsGallery() {
                 alt={project.imageAlt}
                 width={1000}
                 height={750}
-                sizes="(max-width: 900px) 100vw, 50vw"
+                priority={idx < 2}
+                loading={idx >= 2 ? 'lazy' : undefined}
+                sizes="(max-width: 900px) 100vw, 48vw"
                 referrerPolicy="no-referrer"
               />
             </Link>
