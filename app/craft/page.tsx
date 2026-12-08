@@ -18,7 +18,7 @@ export const metadata: Metadata = buildMetadata({
     url: IMAGES.workshopSteam,
     width: 1200,
     height: 900,
-    alt: 'Cabinetmaker fitting a steam-bent solid oak frame on a workbench in Copenhagen',
+    alt: 'Steam-bent oak armrest clamped on a beechwood joiner bench alongside wool bouclé, raw flax linen, and honed travertine samples in Copenhagen',
   },
   keywords: [
     'steam-bent oak furniture',
@@ -86,7 +86,7 @@ export default function CraftPage() {
               <div className="cover-img">
                 <Image
                   src={IMAGES.workshopSteam}
-                  alt="Cabinetmaker fitting a steam-bent solid oak frame on a workbench in Copenhagen"
+                  alt="Steam-bent oak armrest clamped on a beechwood joiner bench alongside wool bouclé, raw flax linen, and honed travertine samples in Copenhagen"
                   width={1200}
                   height={900}
                   priority
@@ -97,7 +97,7 @@ export default function CraftPage() {
               </div>
               <figcaption className="figcap">
                 <b>Bench 02</b>
-                <span>Shaping a steamed Jutland oak armrest rail on Refshalevej.</span>
+                <span>Steamed Jutland oak rail clamped beside wool bouclé, raw flax, and honed travertine samples on Refshalevej.</span>
               </figcaption>
             </figure>
           </div>

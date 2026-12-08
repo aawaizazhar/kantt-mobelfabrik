@@ -1,6 +1,6 @@
 import type { StaticImageData } from 'next/image';
 
-import workshopSteamImg from '@/src/assets/images/workshop_steam_bending_1796385498367.jpg';
+import workshopSteamImg from '@/src/assets/images/craft_materials_workbench_1796752992381.jpg';
 import showroomBredgadeImg from '@/src/assets/images/showroom_bredgade_1796385498711.jpg';
 import projectAarhusImg from '@/src/assets/images/project_aarhus_library_1796385499132.jpg';
 import projectFrederiksbergImg from '@/src/assets/images/project_frederiksberg_house_1796385498480.jpg';

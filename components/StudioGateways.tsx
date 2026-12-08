@@ -11,7 +11,7 @@ const GATEWAYS = [
     href: '/craft',
     cta: 'Explore craft & process →',
     image: IMAGES.workshopSteam,
-    alt: 'Master cabinetmaker shaping steam-bent oak frame inside the Refshalevej workshop',
+    alt: 'Steam-bent Jutland oak rail clamped on a workbench beside wool bouclé, flax linen, and travertine samples at Refshalevej',
   },
   {
     kicker: '04 · Architectural Projects',
