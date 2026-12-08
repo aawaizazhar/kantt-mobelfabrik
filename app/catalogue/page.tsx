@@ -2,17 +2,35 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CatalogueGrid } from '@/components/CatalogueGrid';
-import { PRODUCT_LIST, STUDIO_INFO } from '@/lib/data';
-import { buildBreadcrumbJsonLd, buildMetadata } from '@/lib/seo';
+import { IMAGES, PRODUCT_LIST, STUDIO_INFO } from '@/lib/data';
+import {
+  buildBreadcrumbJsonLd,
+  buildCatalogueCollectionJsonLd,
+  buildMetadata,
+} from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Catalogue Nº 07 — Full Collection',
   description:
     'Browse all six seasonal KANT Møbelfabrik furniture pieces crafted in Jutland oak, Porto wool, Normandy linen, and Tivoli travertine.',
   path: '/catalogue',
+  image: {
+    url: IMAGES.tavola,
+    width: 1024,
+    height: 1024,
+    alt: 'Tavola solid Jutland oak dining table by KANT Møbelfabrik',
+  },
+  keywords: [
+    'KANT Møbelfabrik catalogue',
+    'Danish oak dining tables',
+    'steam-bent oak chairs',
+    'Scandinavian modular shelving',
+    'travertine coffee tables',
+  ],
 });
 
 export default function CataloguePage() {
+  const collectionJsonLd = buildCatalogueCollectionJsonLd();
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     { name: 'Home', path: '/' },
     { name: 'Catalogue', path: '/catalogue' },
@@ -20,6 +38,10 @@ export default function CataloguePage() {
 
   return (
     <main id="top">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
@@ -55,6 +77,7 @@ export default function CataloguePage() {
 
       <section className="band-paper2 sec-pad">
         <div className="wrap">
+          <h2 className="sr-only">Quick Specification Ledger</h2>
           <div className="sec-top flex-wrap">
             <span className="mono">Quick Specification Ledger</span>
             <Link href="/contact?inquiry=Swatch+Sample+Request" className="mono hover:text-[var(--acc)]">

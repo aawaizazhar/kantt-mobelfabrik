@@ -1,12 +1,26 @@
 'use client';
-import { useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import { ProductSpec, PRODUCT_CATALOGUE, resolveProductFinish } from '@/lib/data';
 import { useStore } from '@/lib/store';
 import { Button } from '@/components/Button';
 import { Lightbox } from '@/components/Lightbox';
 import { WishlistButton } from '@/components/WishlistButton';
+
+function FinishQuerySync({ onSync }: { onSync: (finish: string) => void }) {
+  const searchParams = useSearchParams();
+  const finish = searchParams.get('finish');
+
+  useEffect(() => {
+    if (finish) {
+      onSync(finish);
+    }
+  }, [finish, onSync]);
+
+  return null;
+}
 
 export function PieceDetailView({
   piece,
@@ -27,6 +41,9 @@ export function PieceDetailView({
 
   return (
     <>
+      <Suspense fallback={null}>
+        <FinishQuerySync onSync={setSelectedFinishId} />
+      </Suspense>
       <section className="detail">
         <div className="wrap">
           <div className="detail-grid">
@@ -223,6 +240,7 @@ export function PieceDetailView({
       </section>
 
       <section className="wrap sec-pad">
+        <h2 className="sr-only">Workshop Joinery &amp; Care Notes</h2>
         <div className="sec-top">
           <span className="mono">Workshop Joinery &amp; Care Notes</span>
           <Link href="/craft" className="mono hover:text-[var(--acc)]">
@@ -247,6 +265,7 @@ export function PieceDetailView({
 
       <section className="band-paper2 sec-pad">
         <div className="wrap">
+          <h2 className="sr-only">Companion Pieces</h2>
           <div className="sec-top">
             <span className="mono">Companion Pieces</span>
             <Link href="/catalogue" className="mono hover:text-[var(--acc)]">

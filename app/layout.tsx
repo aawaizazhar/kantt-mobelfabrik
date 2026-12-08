@@ -10,7 +10,8 @@ import { ClientEffects } from '@/components/ClientEffects';
 import { TopStrip } from '@/components/TopStrip';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
-import { buildFurnitureStoreJsonLd, getBaseUrl } from '@/lib/seo';
+import { Analytics } from '@/components/Analytics';
+import { buildRootGraphJsonLd, getBaseUrl } from '@/lib/seo';
 
 const archivo = Archivo({
   subsets: ['latin'],
@@ -25,14 +26,19 @@ const plexMono = IBM_Plex_Mono({
   display: 'swap',
 });
 
+const googleVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim();
+
 export const metadata: Metadata = {
   metadataBase: new URL(getBaseUrl()),
   title: {
-    default: 'KANT Møbelfabrik — Catalogue Nº 07',
+    default: 'KANT Møbelfabrik — Copenhagen Oak & Linen Furniture',
     template: '%s — KANT Møbelfabrik',
   },
   description:
     'KANT Møbelfabrik is a Copenhagen furniture factory founded in 1987. Eleven pieces crafted in Jutland oak, Porto wool, Normandy linen, and Tivoli travertine.',
+  ...(googleVerification
+    ? { verification: { google: googleVerification } }
+    : {}),
   openGraph: {
     siteName: 'KANT Møbelfabrik',
     locale: 'en_DK',
@@ -44,14 +50,14 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const storeJsonLd = buildFurnitureStoreJsonLd();
+  const rootGraphJsonLd = buildRootGraphJsonLd();
 
   return (
     <html lang="en" className={`${archivo.variable} ${plexMono.variable}`}>
       <body suppressHydrationWarning>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(storeJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(rootGraphJsonLd) }}
         />
         <StoreProvider>
           <a
@@ -71,6 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <CursorPeek />
           <ClientEffects />
         </StoreProvider>
+        <Analytics />
       </body>
     </html>
   );

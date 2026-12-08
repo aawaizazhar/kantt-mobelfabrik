@@ -23,6 +23,7 @@ export function IndexTable() {
 
   return (
     <section className="wrap index" id="index">
+      <h2 className="sr-only">The Seasonal Index</h2>
       <div className="sec-top" data-reveal>
         <span className="mono">01: The seasonal index</span>
         <Link href="/catalogue" className="mono hover:text-[var(--acc)] transition-colors">

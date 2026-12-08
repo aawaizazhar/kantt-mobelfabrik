@@ -18,6 +18,7 @@ export function ProjectsGallery() {
 
   return (
     <section className="wrap sec-pad">
+      <h2 className="sr-only">Documented Architectural Installations</h2>
       <div className="filter-bar">
         <div className="filter-tabs" role="tablist" aria-label="Filter projects by typology">
           {TYPOLOGIES.map(cat => (

@@ -38,6 +38,7 @@ const GATEWAYS = [
 export function StudioGateways() {
   return (
     <section className="wrap gateways">
+      <h2 className="sr-only">Craft, Projects &amp; Workshop Dossiers</h2>
       <div className="sec-top" data-reveal>
         <span className="mono">03: Deeper in the catalogue</span>
         <Link href="/contact" className="mono hover:text-[var(--acc)] transition-colors">

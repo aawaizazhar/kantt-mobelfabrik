@@ -3,23 +3,53 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { IMAGES, MATERIALS, PROCESS_STAGES, PRODUCT_CATALOGUE } from '@/lib/data';
-import { buildBreadcrumbJsonLd, buildMetadata } from '@/lib/seo';
+import {
+  buildBreadcrumbJsonLd,
+  buildMetadata,
+  buildWebPageJsonLd,
+} from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Craft & Materials — Provenance & Joinery',
+  title: 'Craft & Materials — Oak & Joinery',
   description:
-    'Explore KANT Møbelfabrik’s four core materials—Jutland oak, Porto wool bouclé, Normandy linen, and Tivoli travertine—and our four-stage Copenhagen workshop process.',
+    'Explore KANT Møbelfabrik’s four core materials—Jutland oak, Porto wool bouclé, Normandy linen, and Tivoli travertine—and our Copenhagen workshop craft.',
   path: '/craft',
+  image: {
+    url: IMAGES.workshopSteam,
+    width: 1200,
+    height: 900,
+    alt: 'Cabinetmaker fitting a steam-bent solid oak frame on a workbench in Copenhagen',
+  },
+  keywords: [
+    'steam-bent oak furniture',
+    'Jutland oak joinery',
+    'Porto wool bouclé',
+    'Normandy unbleached flax',
+    'Tivoli travertine furniture',
+  ],
 });
 
 export default function CraftPage() {
-  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+  const breadcrumbs = [
     { name: 'Home', path: '/' },
     { name: 'Craft & Materials', path: '/craft' },
-  ]);
+  ];
+  const webPageJsonLd = buildWebPageJsonLd({
+    title: 'Craft & Materials — Oak & Joinery — KANT Møbelfabrik',
+    description:
+      'Explore KANT Møbelfabrik’s four core materials—Jutland oak, Porto wool bouclé, Normandy linen, and Tivoli travertine—and our Copenhagen workshop craft.',
+    path: '/craft',
+    image: IMAGES.workshopSteam,
+    breadcrumbs,
+  });
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(breadcrumbs);
 
   return (
     <main id="top">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
@@ -106,6 +136,7 @@ export default function CraftPage() {
 
       <section className="band-paper2 sec-pad" id="materials">
         <div className="wrap">
+          <h2 className="sr-only">Material Dossiers</h2>
           <div className="sec-top">
             <span className="mono">Material Dossiers · M.01 — M.04</span>
             <span className="mono">Four sources, unchanged since 1987</span>
@@ -156,6 +187,7 @@ export default function CraftPage() {
       </section>
 
       <section className="wrap sec-pad" id="process">
+        <h2 className="sr-only">Workshop Process</h2>
         <div className="sec-top">
           <span className="mono">Workshop Process · Refshalevej 167</span>
           <span className="mono">Four stages from boule to flat</span>

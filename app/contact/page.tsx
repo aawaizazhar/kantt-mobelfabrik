@@ -3,30 +3,57 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { ContactForm } from '@/components/ContactForm';
 import { CopenhagenClock } from '@/components/CopenhagenClock';
 import { FAQ } from '@/components/FAQ';
-import { FAQS, STUDIO_INFO } from '@/lib/data';
-import { buildBreadcrumbJsonLd, buildFaqJsonLd, buildMetadata } from '@/lib/seo';
+import { FAQS, IMAGES, STUDIO_INFO } from '@/lib/data';
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildMetadata,
+  buildWebPageJsonLd,
+} from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Contact & Order Desk — Showroom, Commissions & FAQ',
+  title: 'Order Desk, Showroom & FAQ',
   description:
-    'Contact KANT Møbelfabrik in Copenhagen to arrange showroom visits on Bredgade 24, request timber swatches, inquire about custom spans, or read shipping and assembly FAQs.',
+    'Contact KANT Møbelfabrik in Copenhagen to visit the Bredgade 24 showroom, request timber swatches, inquire about custom spans, or read shipping FAQs.',
   path: '/contact',
+  image: {
+    url: IMAGES.showroomBredgade,
+    width: 1600,
+    height: 900,
+    alt: 'KANT Møbelfabrik showroom on Bredgade 24 in Copenhagen',
+  },
+  keywords: [
+    'KANT Møbelfabrik Copenhagen showroom',
+    'Bredgade 24 furniture showroom',
+    'bespoke Danish oak table inquiry',
+    'furniture timber swatches Copenhagen',
+  ],
 });
 
-export default async function ContactPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ inquiry?: string; piece?: string }>;
-}) {
-  const { inquiry, piece } = await searchParams;
-  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+export default function ContactPage() {
+  const breadcrumbs = [
     { name: 'Home', path: '/' },
-    { name: 'Contact & Order Desk', path: '/contact' },
-  ]);
+    { name: 'Order Desk & Showroom', path: '/contact' },
+  ];
+
+  const webPageJsonLd = buildWebPageJsonLd({
+    type: 'ContactPage',
+    title: `Order Desk, Showroom & FAQ — ${STUDIO_INFO.brand}`,
+    description:
+      'Contact KANT Møbelfabrik in Copenhagen to visit the Bredgade 24 showroom, request timber swatches, inquire about custom spans, or read shipping FAQs.',
+    path: '/contact',
+    image: IMAGES.showroomBredgade,
+    breadcrumbs,
+  });
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(breadcrumbs);
   const faqJsonLd = buildFaqJsonLd(FAQS);
 
   return (
     <main id="top">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
@@ -65,11 +92,7 @@ export default async function ContactPage({
               <span className="mono">Direct Inquiry Form</span>
               <span className="mono">Validated server confirmation</span>
             </div>
-            <ContactForm
-              key={`${inquiry || ''}-${piece || ''}`}
-              initialInquiry={inquiry}
-              initialPiece={piece}
-            />
+            <ContactForm />
           </div>
 
           <aside className="contact-aside">
@@ -77,7 +100,7 @@ export default async function ContactPage({
               <span className="mono block mb-2" style={{ color: 'var(--acc)' }}>
                 Showroom &amp; Telephone
               </span>
-              <h3>{STUDIO_INFO.showroomAddress}</h3>
+              <h2>{STUDIO_INFO.showroomAddress}</h2>
               <p>
                 Walk-ins welcome Tuesday–Saturday, 10:00–18:00 CET.
                 <br />
@@ -95,7 +118,7 @@ export default async function ContactPage({
 
             <div className="contact-card">
               <span className="mono block mb-2">Workshop &amp; Repairs</span>
-              <h3>{STUDIO_INFO.workshopAddress}</h3>
+              <h2>{STUDIO_INFO.workshopAddress}</h2>
               <p>
                 Timber selection, steam bending, and heirloom repairs happen on Refshaleøen. Please
                 note preferred dates above to schedule a bench visit.
@@ -104,7 +127,7 @@ export default async function ContactPage({
 
             <div className="contact-card">
               <span className="mono block mb-2">What happens next</span>
-              <h3>Clear workshop response</h3>
+              <h2>Clear workshop response</h2>
               <p>
                 1. You receive an immediate reference code upon submission.
                 <br />

@@ -5,7 +5,12 @@ import { notFound } from 'next/navigation';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Lightbox } from '@/components/Lightbox';
 import { PROJECTS, PRODUCT_CATALOGUE } from '@/lib/data';
-import { buildBreadcrumbJsonLd, buildMetadata } from '@/lib/seo';
+import {
+  buildBreadcrumbJsonLd,
+  buildMetadata,
+  buildProjectArticleJsonLd,
+  buildWebPageJsonLd,
+} from '@/lib/seo';
 
 export function generateStaticParams() {
   return PROJECTS.map(p => ({ slug: p.slug }));
@@ -23,6 +28,7 @@ export async function generateMetadata({
       title: 'Project not found',
       description: 'Requested architectural case study could not be located.',
       path: `/projects/${slug}`,
+      noIndex: true,
     });
   }
 
@@ -57,16 +63,33 @@ export default async function CaseStudyPage({
     notFound();
   }
 
-  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+  const breadcrumbs = [
     { name: 'Home', path: '/' },
     { name: 'Projects', path: '/projects' },
     { name: project.title, path: `/projects/${project.slug}` },
-  ]);
+  ];
+  const webPageJsonLd = buildWebPageJsonLd({
+    title: `${project.title} — Case Study — KANT Møbelfabrik`,
+    description: `${project.summary} Location: ${project.location}.`,
+    path: `/projects/${project.slug}`,
+    image: project.image,
+    breadcrumbs,
+  });
+  const articleJsonLd = buildProjectArticleJsonLd(project);
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(breadcrumbs);
 
   const specified = project.specifiedPieces.map(id => PRODUCT_CATALOGUE[id]).filter(Boolean);
 
   return (
     <main id="top">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}

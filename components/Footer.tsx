@@ -44,37 +44,39 @@ export function Footer() {
       <div className="wrap">
         <div className="foot-grid">
           <div>
-            <h5>Order desk</h5>
-            <p>
-              {STUDIO_INFO.showroomAddress}
-              <br />
-              <a href="tel:+4531128707" className="foot-inline-link">
-                {STUDIO_INFO.phone}
-              </a>
-              <br />
-              <a href={`mailto:${STUDIO_INFO.email}`} className="foot-inline-link">
-                {STUDIO_INFO.email}
-              </a>
-              <br />
-              {STUDIO_INFO.hours}
-            </p>
+            <h2>Order desk</h2>
+            <address className="not-italic">
+              <p>
+                {STUDIO_INFO.showroomAddress}
+                <br />
+                <a href="tel:+4531128707" className="foot-inline-link">
+                  {STUDIO_INFO.phone}
+                </a>
+                <br />
+                <a href={`mailto:${STUDIO_INFO.email}`} className="foot-inline-link">
+                  {STUDIO_INFO.email}
+                </a>
+                <br />
+                {STUDIO_INFO.hours}
+              </p>
+            </address>
           </div>
           <div>
-            <h5>Catalogue &amp; Craft</h5>
+            <h2>Catalogue &amp; Craft</h2>
             <Link href="/catalogue">All seasonal pieces</Link>
             <Link href="/pieces/nord">Item 002: Nord chair</Link>
             <Link href="/craft">Materials &amp; joinery</Link>
             <Link href="/projects">Architectural projects</Link>
           </div>
           <div>
-            <h5>Workshop</h5>
+            <h2>Workshop</h2>
             <Link href="/about">Refshalevej 167, Est. 1987</Link>
             <Link href="/contact">Visits by appointment</Link>
             <Link href="/contact#faq">Shipping &amp; assembly FAQ</Link>
             <Link href="/contact">Repairs &amp; re-oiling</Link>
           </div>
           <div>
-            <h5>Catalogue by post</h5>
+            <h2>Catalogue by post</h2>
             <p style={{ marginBottom: '10px' }}>
               Nº 07, printed on paper, posted monthly.
             </p>

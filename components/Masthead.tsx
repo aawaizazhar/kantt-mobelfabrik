@@ -3,7 +3,7 @@ import React from 'react';
 export function Masthead() {
   return (
     <div className="wrap masthead">
-      <h1 className="mast" aria-label="KANT">
+      <h1 className="mast" aria-label="KANT Møbelfabrik — Copenhagen Furniture Workshop">
         <span className="ml"><i>K</i></span>
         <span className="ml"><i>A</i></span>
         <span className="ml"><i>N</i></span>

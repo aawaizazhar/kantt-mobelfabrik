@@ -8,6 +8,7 @@ export function FAQ() {
 
   return (
     <section className="wrap faq-sec" id="faq">
+      <h2 className="sr-only">Shipping, Assembly &amp; Repairs FAQ</h2>
       <div className="sec-top" data-reveal>
         <span className="mono">Shipping, Assembly &amp; Repairs FAQ</span>
         <span className="mono">{FAQS.length} answers from the order desk</span>
@@ -27,7 +28,7 @@ export function FAQ() {
                   <span className="mono" style={{ fontSize: '10.5px', color: 'var(--acc)' }}>
                     {faq.category}
                   </span>
-                  <span className="font-medium text-[17px] text-[var(--ink)]">{faq.q}</span>
+                  <h3 className="font-medium text-[17px] text-[var(--ink)]">{faq.q}</h3>
                 </span>
                 <span className="faq-icon shrink-0" aria-hidden="true">
                   <span className="faq-icon-h"></span>

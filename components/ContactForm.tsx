@@ -1,5 +1,6 @@
 'use client';
-import { useState } from 'react';
+import { Suspense, useCallback, useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { PRODUCT_LIST, ProductId, PRODUCT_CATALOGUE } from '@/lib/data';
 import { useStore } from '@/lib/store';
 
@@ -23,6 +24,24 @@ interface InquiryReceipt {
   };
 }
 
+function InquiryQuerySync({
+  onSync,
+}: {
+  onSync: (inquiry: string | null, piece: string | null) => void;
+}) {
+  const searchParams = useSearchParams();
+  const inquiry = searchParams.get('inquiry');
+  const piece = searchParams.get('piece');
+
+  useEffect(() => {
+    if (inquiry || piece) {
+      onSync(inquiry, piece);
+    }
+  }, [inquiry, piece, onSync]);
+
+  return null;
+}
+
 export function ContactForm({
   initialInquiry,
   initialPiece,
@@ -40,6 +59,14 @@ export function ContactForm({
   const [email, setEmail] = useState('');
   const [inquiryType, setInquiryType] = useState(validInitialInquiry);
   const [pieceSlug, setPieceSlug] = useState(validInitialPiece);
+  const handleQuerySync = useCallback((inquiry: string | null, piece: string | null) => {
+    if (inquiry && INQUIRY_TYPES.includes(inquiry as (typeof INQUIRY_TYPES)[number])) {
+      setInquiryType(inquiry);
+    }
+    if (piece && piece in PRODUCT_CATALOGUE) {
+      setPieceSlug(piece);
+    }
+  }, []);
   const [dimensions, setDimensions] = useState('');
   const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -152,7 +179,11 @@ export function ContactForm({
   }
 
   return (
-    <form className="inquiry-form" onSubmit={handleSubmit} noValidate>
+    <>
+      <Suspense fallback={null}>
+        <InquiryQuerySync onSync={handleQuerySync} />
+      </Suspense>
+      <form className="inquiry-form" onSubmit={handleSubmit} noValidate>
       <div className="form-row-2">
         <div className="field">
           <label htmlFor="inqName">Your name *</label>
@@ -253,6 +284,7 @@ export function ContactForm({
           {submitting ? 'Sending note...' : 'Send to order desk →'}
         </button>
       </div>
-    </form>
+      </form>
+    </>
   );
 }

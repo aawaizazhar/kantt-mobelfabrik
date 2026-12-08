@@ -17,6 +17,31 @@ const nextConfig: NextConfig = {
     imageSizes: [64, 96, 128, 256, 384],
   },
   output: 'standalone',
+  trailingSlash: false,
+  async redirects() {
+    return [
+      {
+        source: '/index.html',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/products',
+        destination: '/catalogue',
+        permanent: true,
+      },
+      {
+        source: '/products/:slug',
+        destination: '/pieces/:slug',
+        permanent: true,
+      },
+      {
+        source: '/case-studies/:slug',
+        destination: '/projects/:slug',
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

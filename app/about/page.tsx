@@ -89,6 +89,7 @@ export default function AboutPage() {
           </figcaption>
         </figure>
 
+        <h2 className="sr-only">Workshop Leadership &amp; Bench Team</h2>
         <div className="sec-top">
           <span className="mono">Workshop Leadership &amp; Bench Team</span>
           <span className="mono">Four people answering every order</span>
@@ -109,6 +110,7 @@ export default function AboutPage() {
 
       <section className="band-paper2 sec-pad">
         <div className="wrap">
+          <h2 className="sr-only">Workshop Chronology</h2>
           <div className="sec-top">
             <span className="mono">Chronology · 1987 — 2025</span>
             <span className="mono">Four slow revisions</span>
@@ -128,6 +130,7 @@ export default function AboutPage() {
       </section>
 
       <section className="wrap sec-pad">
+        <h2 className="sr-only">Showroom &amp; Workshop Addresses</h2>
         <div className="sec-top">
           <span className="mono">Refshalevej Bench vs. Bredgade Showroom</span>
           <Link href="/contact" className="mono hover:text-[var(--acc)]">
